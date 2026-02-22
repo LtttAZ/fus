@@ -40,7 +40,7 @@ class TestWiqlExecute:
         assert result.exit_code == 1
         assert "Cannot specify both --alias and --query-id" in result.output
 
-    @patch("src.cli.ado.AdoClient")
+    @patch("src.common.ado_client.AdoClient")
     def test_execute_by_query_id_success(self, mock_client_class, tmp_path, monkeypatch):
         """Test executing query by direct query ID."""
         monkeypatch.setattr(ado_wiql_store, "get_db_path", lambda: tmp_path / "test.db")
@@ -66,7 +66,7 @@ class TestWiqlExecute:
         assert result.exit_code == 0
         mock_client.execute_query_by_id.assert_called_once()
 
-    @patch("src.cli.ado.AdoClient")
+    @patch("src.common.ado_client.AdoClient")
     def test_execute_no_results(self, mock_client_class, tmp_path, monkeypatch):
         """Test message when query returns no work items."""
         monkeypatch.setattr(ado_wiql_store, "get_db_path", lambda: tmp_path / "test.db")
@@ -83,7 +83,7 @@ class TestWiqlExecute:
         assert result.exit_code == 0
         assert "No work items found" in result.output
 
-    @patch("src.cli.ado.AdoClient")
+    @patch("src.common.ado_client.AdoClient")
     def test_execute_with_top_parameter(self, mock_client_class, tmp_path, monkeypatch):
         """Test that --top parameter is passed to query execution."""
         monkeypatch.setattr(ado_wiql_store, "get_db_path", lambda: tmp_path / "test.db")
