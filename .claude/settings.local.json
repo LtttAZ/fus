@@ -1,20 +1,18 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python -m venv:*)",
       "Bash(source .venv/Scripts/activate)",
       "Bash(git add:*)",
+      "Bash(git fetch:*)",
       "Bash(git commit:*)",
       "Bash(poetry add:*)",
       "Bash(poetry run pytest:*)",
       "Bash(poetry run python:*)",
-      "Bash(.venv\\\\Scripts\\\\python -m pytest:*)",
-      "Bash(./.venv/Scripts/python -m pytest:*)",
-      "Bash(./.venv/Scripts/python:*)",
       "Bash(.specify/scripts/bash/create-new-feature.sh:*)",
       "Bash(.specify/scripts/bash/setup-plan.sh:*)",
       "Bash(.specify/scripts/bash/update-agent-context.sh claude:*)",
-      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)"
+      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
+      "Bash(cat:*)"
     ]
   }
 }
