@@ -380,3 +380,10 @@ GitHub Actions workflow (`.github/workflows/test.yml`) runs automatically on all
 - Caches dependencies for faster runs
 - Runs full test suite with pytest
 - Ensures all tests pass before merging
+
+## Active Technologies
+- Python 3.13.2 (strictly enforced per constitution) + Typer (CLI framework), pydantic-settings (config validation), platformdirs (cross-platform config paths), PyYAML (config format) (001-ado-cli)
+- YAML configuration files in user's config directory (no database needed) (001-ado-cli)
+
+## Recent Changes
+- 001-ado-cli: Added Python 3.13.2 (strictly enforced per constitution) + Typer (CLI framework), pydantic-settings (config validation), platformdirs (cross-platform config paths), PyYAML (config format)
