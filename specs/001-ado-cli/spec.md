@@ -94,6 +94,12 @@ As a developer working with multiple Azure DevOps organizations or projects, I w
 - The CLI targets developers who are comfortable with command-line interfaces
 - Azure DevOps organization and project names follow standard naming conventions
 
+## Clarifications
+
+### Session 2026-02-22
+
+- **Q**: Where should configuration be stored - globally per user or per repository? → **A**: Global configuration stored in user's home directory (Option A). Configuration applies across all repositories the user works with.
+
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
