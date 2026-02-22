@@ -18,7 +18,7 @@ As a user, I want all ADO CLI configuration files to be stored in a single, pred
 **Acceptance Scenarios**:
 
 1. **Given** a user runs `ado config init` on any platform, **When** the command executes, **Then** the config file is created at `~/.fus/ado.yaml`
-2. **Given** a user has an existing config at the old platform-specific location, **When** they run any config command, **Then** the system uses the new `~/.fus/` location
+2. **Given** a user has an existing config at the old platform-specific location, **When** they run any config command, **Then** the system only uses the new `~/.fus/` location (old configs are ignored)
 3. **Given** a user on Windows, **When** they check their config location, **Then** it is at `%USERPROFILE%\.fus\ado.yaml`
 
 ---
@@ -39,12 +39,18 @@ As a developer who works across multiple operating systems, I want the config di
 
 ---
 
+## Clarifications
+
+### Session 2026-02-22
+
+- Q: How should the system handle existing configs at the old platform-specific location? → A: Use new location exclusively, ignore old config files (user must migrate manually)
+
 ### Edge Cases
 
-- What happens when the `~/.fus/` directory doesn't exist?
-- How does the system handle permission issues when creating the directory?
-- What if a user has both old and new config locations?
-- How are migration scenarios handled (moving from old location to new)?
+- **Resolved**: The system uses the new `~/.fus/` location exclusively. Old config files at platform-specific locations are ignored. Users must manually migrate if needed.
+- What happens when the `~/.fus/` directory doesn't exist? (Auto-created per FR-002)
+- How does the system handle permission issues when creating the directory? (Clear error message per FR-005)
+- What if a user has configs in both locations? (Only new location is used)
 
 ## Requirements
 
@@ -56,6 +62,7 @@ As a developer who works across multiple operating systems, I want the config di
 - **FR-004**: The system MUST resolve the home directory using the user's home directory path (e.g., `~` on Unix, `%USERPROFILE%` on Windows)
 - **FR-005**: The system MUST provide clear error messages if the directory cannot be created due to permissions
 - **FR-006**: The config file path MUST be `~/.fus/ado.yaml` on all platforms
+- **FR-007**: The system MUST NOT read from or migrate old platform-specific config locations (e.g., `%LOCALAPPDATA%\fus\` on Windows, `~/.config/fus/` on Linux, `~/Library/Application Support/fus/` on macOS)
 
 ### Key Entities
 
@@ -72,3 +79,4 @@ As a developer who works across multiple operating systems, I want the config di
 - **SC-003**: All 212+ existing tests pass with the new config location
 - **SC-004**: Users can locate their config files using a consistent path pattern across platforms
 - **SC-005**: The directory is created automatically when first needed
+- **SC-006**: Old platform-specific config locations are not used (clean break approach)
