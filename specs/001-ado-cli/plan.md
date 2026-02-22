@@ -27,7 +27,7 @@ Build a CLI tool named `ado` that automates Azure DevOps workflows by eliminatin
 
 | Principle | Status | Notes |
 |-----------|--------|-------|
-| I. Document-First Development | ✅ PASS | Design documents (docs/ado/*.md) completed and spec updated to match |
+| I. Document-First Development | ✅ PASS | Design documents (specs/001-ado-cli/*.md) completed |
 | II. Test-Driven Development (TDD) | ✅ PASS | Test phase defined; spec includes testable acceptance scenarios |
 | III. Single Responsibility | ✅ PASS | CLI entry points delegate to common modules; config classes centralize validation |
 | IV. Code Quality & Clarity | ✅ PASS | Clear naming, error messages specified, patterns documented |

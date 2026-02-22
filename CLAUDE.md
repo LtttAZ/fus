@@ -114,7 +114,7 @@ The `ado` CLI provides commands for interacting with Azure DevOps. Supports both
 - **Windows**: `%LOCALAPPDATA%\fus\ado.yaml` (typically `C:\Users\<username>\AppData\Local\fus\ado.yaml`)
 - **Linux/macOS**: `~/.local/share/fus/ado.yaml` or `~/.config/fus/ado.yaml` (depends on platformdirs)
 - Uses `AdoConfig` class for validated access
-- See [docs/ado/design.md](docs/ado/design.md) for details
+- See `specs/001-ado-cli/` for design details
 
 **Implementation highlights:**
 - Configuration class pattern with property-based validation
@@ -144,7 +144,6 @@ The `ado` CLI provides commands for interacting with Azure DevOps. Supports both
 - **Segregation of Duties**: CLI entry points (`src/cli/`) define only the CLI structure (commands, options). Business logic and CRUD operations are implemented in common modules (`src/common/`).
 - CLI files should be minimal and focused on Typer definitions
 - Common modules provide reusable functions for config management, data operations, etc.
-- See [docs/cli_design.md](docs/cli_design.md) for detailed patterns
 
 **Configuration Pattern - Validation Classes:**
 
@@ -208,11 +207,11 @@ def write_config(config_path: Path, config: dict) -> None:
 
 This project follows a **document-first, test-driven development** approach:
 
-### 1. Design Document Phase
-- Co-author design documents for new features/CLIs in `docs/<cli_name>/`
-- Documents should clearly define requirements, behavior, and interfaces
-- **Organize design docs by first-level commands** (e.g., `config_design.md`, `repo_design.md`, `workitem_design.md`)
-- Main `design.md` provides overview and links to command-specific docs
+### 1. Specification Phase (speckit workflow)
+- Create feature specification using `/speckit.specify "description"`
+- Resolve ambiguities with `/speckit.clarify`
+- Generate implementation plan with `/speckit.plan`
+- Documents are stored in `specs/<NNN>-<feature>/`
 - Get approval before proceeding to tests
 
 ### 2. Test-Driven Development (TDD)
@@ -229,17 +228,16 @@ This project follows a **document-first, test-driven development** approach:
 - **Run `poetry lock` after any dependency changes**
 
 ### 4. Documentation Update **[CRITICAL - DO NOT SKIP]**
-- **ALWAYS check and update design documents after implementation**
+- **ALWAYS check and update spec documents after implementation**
 - This is a required step, not optional - treat it with the same importance as writing tests
-- Review all affected design docs for outdated information:
+- Review all affected spec files for outdated information:
   - Command syntax changes
   - New options or flags
   - Implementation details (class names, function locations, patterns)
   - Configuration keys and defaults
   - Code examples that reference implementation
-- Update docs to reflect actual implementation (not just planned design)
+- Update specs to reflect actual implementation (not just planned design)
 - Remove outdated information that contradicts current code
-- Cross-reference related documents
 
 ### 5. Dependency Management
 - **If dependencies were added/updated, run `poetry lock` before committing**
@@ -271,35 +269,38 @@ assert "expected output" in result.stdout
 
 ## Documentation Structure
 
-### Design Document Organization
+### Specification Organization (speckit workflow)
 
-Design documents are organized by **first-level commands** to make it easy to find all related information:
+Design documents are organized in the `specs/` directory by feature:
 
 ```
-docs/
-├── README.md                    # Documentation index
-├── cli_design.md                # Common patterns for all CLIs
-└── <cli_name>/
-    ├── README.md                # Navigation guide for this CLI
-    ├── design.md                # Main overview with quick reference
-    ├── <command>_design.md      # Detailed design for each command group
-    └── ...
+specs/
+├── <NNN>-<feature>/              # Feature directory
+│   ├── spec.md                  # Feature specification (requirements)
+│   ├── plan.md                  # Implementation plan
+│   ├── research.md              # Technical decisions
+│   ├── data-model.md            # Entity definitions
+│   ├── quickstart.md            # User guide
+│   ├── contracts/               # Interface contracts
+│   └── tasks.md                 # Implementation tasks
 ```
 
 **Example for ADO CLI:**
 ```
-docs/ado/
-├── README.md              # ADO CLI documentation index
-├── design.md              # Overview of all ADO commands
-├── config_design.md       # All 'ado config' commands
-├── repo_design.md         # All 'ado repo' commands
-└── workitem_design.md     # All 'ado workitem' commands
+specs/001-ado-cli/
+├── spec.md                  # Feature specification
+├── plan.md                  # Implementation plan
+├── research.md              # Technical decisions
+├── data-model.md            # Data model
+├── quickstart.md            # User guide
+└── contracts/
+    └── cli-commands.md      # CLI command contracts
 ```
 
 **Benefits:**
-- Easy to find all commands within a command group
-- Clear separation of concerns
-- Easier to maintain and update
+- All design artifacts in one location
+- Clear versioning by feature number
+- Easy to find related documents
 - Better navigation for developers
 
 ### Markdown Syntax for Tables
@@ -330,9 +331,9 @@ Always ensure there's an empty line between section headers or descriptive text 
 - Run `poetry lock` after any dependency changes
 - Commit both `pyproject.toml` and `poetry.lock` together
 
-**2. Always check if documents need updates after implementation**
-- Review design docs for outdated command syntax, class names, function locations
-- Update docs to match actual implementation (not just planned design)
+**2. Always check if spec documents need updates after implementation**
+- Review spec files for outdated command syntax, class names, function locations
+- Update specs to match actual implementation (not just planned design)
 - This is required, not optional - treat it like writing tests
 
 **3. Write documentation for experienced developers and AI**
@@ -371,8 +372,8 @@ Always ensure there's an empty line between section headers or descriptive text 
    - Focus on what's unique to this implementation, not general programming
    - Remove verbose step-by-step walkthroughs
    - Example: "Merges with existing config" not "1. Read config 2. Merge values 3. Write config"
-2. **Update docs with code changes** - Keep documentation synchronized with implementation
-3. **Check after implementation** - Review docs for outdated info (command syntax, class names, function locations)
+2. **Update specs with code changes** - Keep specification synchronized with implementation
+3. **Check after implementation** - Review specs for outdated info (command syntax, class names, function locations)
 4. **Include minimal code examples** - Show actual usage patterns, not full implementations
 5. **Document the 'why'** - Explain benefits and trade-offs, not just the 'what'
 6. **Cross-reference** - Link related documents together

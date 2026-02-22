@@ -48,9 +48,11 @@ poetry run python src/cli/<cli_name>.py [args]
 
 ```
 fus/
-├── docs/                    # Design documents
-│   └── <cli_name>/         # Design docs for specific CLI
-│       └── design.md       # Feature design document
+├── specs/                   # Feature specifications (speckit workflow)
+│   └── <NNN>-<feature>/    # Design docs for specific feature
+│       ├── spec.md         # Feature specification
+│       ├── plan.md         # Implementation plan
+│       └── ...             # Other design documents
 ├── scripts/                 # Wrapper scripts for running CLIs
 │   └── <cli_name>.bat      # Windows batch script (add this directory to PATH)
 ├── src/                     # Source code
@@ -72,17 +74,21 @@ fus/
 
 ## Development Workflow
 
-This project follows a **document-first, test-driven development** approach:
+This project follows a **document-first, test-driven development** approach using the speckit workflow:
 
-1. **Design Document Phase**: Co-author design documents in `docs/<cli_name>/`
-2. **Test-Driven Development**: Create integration tests in `tests/<cli_name>/` based on the design
-3. **Implementation**: Implement the CLI in `src/<cli_name>/` to make tests pass
+1. **Specification Phase**: Create feature specification in `specs/<NNN>-<feature>/spec.md` using `/speckit.specify`
+2. **Clarification Phase**: Resolve ambiguities using `/speckit.clarify`
+3. **Planning Phase**: Create implementation plan using `/speckit.plan`
+4. **Task Generation**: Generate implementation tasks using `/speckit.tasks`
+5. **Test-Driven Development**: Create integration tests in `tests/<cli_name>/` based on the design
+6. **Implementation**: Implement the CLI in `src/cli/<cli_name>.py` to make tests pass
 
 See [CLAUDE.md](CLAUDE.md) for detailed development guidelines.
 
 ## Adding a New CLI
 
-1. Create design document: `docs/<cli_name>/design.md`
-2. Create CLI entry point: `src/cli/<cli_name>.py`
-3. Create test directory: `tests/<cli_name>/`
-4. Follow the TDD workflow
+1. Create feature specification: `/speckit.specify "description of your CLI"`
+2. Complete speckit workflow: `/speckit.clarify` → `/speckit.plan` → `/speckit.tasks`
+3. Create CLI entry point: `src/cli/<cli_name>.py`
+4. Create test directory: `tests/<cli_name>/`
+5. Follow the TDD workflow

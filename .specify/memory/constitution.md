@@ -123,7 +123,7 @@ Code MUST be written for clarity first, optimized for performance only when nece
 ## Development Workflow
 
 ### Phase 1: Design
-1. Create design document in `docs/<cli>/<command>_design.md`
+1. Create feature specification using speckit workflow (`/speckit.specify`)
 2. Define requirements, behavior, interfaces, and examples
 3. Get approval before proceeding
 
