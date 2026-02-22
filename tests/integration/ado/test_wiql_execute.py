@@ -40,10 +40,21 @@ class TestWiqlExecute:
         assert result.exit_code == 1
         assert "Cannot specify both --alias and --query-id" in result.output
 
+    @patch("src.cli.ado.AdoConfig")
     @patch("src.common.ado_client.AdoClient")
-    def test_execute_by_query_id_success(self, mock_client_class, tmp_path, monkeypatch):
+    def test_execute_by_query_id_success(self, mock_client_class, mock_config_class, tmp_path, monkeypatch):
         """Test executing query by direct query ID."""
         monkeypatch.setattr(ado_wiql_store, "get_db_path", lambda: tmp_path / "test.db")
+
+        # Mock the config
+        mock_config = MagicMock()
+        mock_config.org = "TestOrg"
+        mock_config.project = "TestProject"
+        mock_config.server = "https://dev.azure.com"
+        mock_config.wiql.columns = ["id", "title", "type", "state", "assigned_to"]
+        mock_config.wiql.column_names = ["ID", "Title", "Type", "State", "Assigned"]
+        mock_config.wiql.open = False
+        mock_config_class.return_value = mock_config
 
         # Mock the client and work items
         mock_client = MagicMock()
