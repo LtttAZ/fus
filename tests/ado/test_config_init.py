@@ -45,8 +45,8 @@ class TestConfigInitSuccess:
         # Verify contents
         config = read_config(config_path)
         assert config["server"] == "https://dev.azure.com"
-        assert config["repo"]["columns"] == "id,name"
-        assert config["repo"]["column-names"] == "repo_id,repo_name"
+        assert config["repo"]["columns"] == ["id", "name"]
+        assert config["repo"]["column-names"] == ["repo_id", "repo_name"]
         assert config["repo"]["open"] is True
 
         # Keys without defaults should not be present
@@ -160,11 +160,11 @@ class TestConfigInitStructure:
 
         # Verify each default value matches what's documented
         assert config["server"] == "https://dev.azure.com"
-        assert config["repo"]["columns"] == "id,name"
-        assert config["repo"]["column-names"] == "repo_id,repo_name"
+        assert config["repo"]["columns"] == ["id", "name"]
+        assert config["repo"]["column-names"] == ["repo_id", "repo_name"]
         assert config["repo"]["open"] is True  # Boolean, not string
-        assert config["build"]["columns"] == "id,build_number,status,result,definition.name,source_branch,queue_time,finish_time"
-        assert config["build"]["column-names"] == "Build ID,Number,Status,Result,Pipeline,Branch,Queued,Finished"
+        assert config["build"]["columns"] == ["id", "build_number", "status", "result", "definition.name", "source_branch", "queue_time", "finish_time"]
+        assert config["build"]["column-names"] == ["Build ID", "Number", "Status", "Result", "Pipeline", "Branch", "Queued", "Finished"]
         assert config["build"]["open"] is True  # Boolean, not string
         assert config["build"]["top"] == 50  # Default max builds
 

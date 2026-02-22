@@ -32,19 +32,19 @@ def get_default_config() -> dict:
     return {
         "server": "https://dev.azure.com",
         "repo": {
-            "columns": ",".join(DEFAULT_REPO_FIELDS),
-            "column-names": ",".join(DEFAULT_REPO_COLUMN_NAMES),
+            "columns": list(DEFAULT_REPO_FIELDS),
+            "column-names": list(DEFAULT_REPO_COLUMN_NAMES),
             "open": True,
         },
         "build": {
-            "columns": ",".join(DEFAULT_BUILD_FIELDS),
-            "column-names": ",".join(DEFAULT_BUILD_COLUMN_NAMES),
+            "columns": list(DEFAULT_BUILD_FIELDS),
+            "column-names": list(DEFAULT_BUILD_COLUMN_NAMES),
             "open": True,
             "top": DEFAULT_BUILD_TOP,
         },
         "wiql": {
-            "columns": ",".join(DEFAULT_WIQL_FIELDS),
-            "column-names": ",".join(DEFAULT_WIQL_COLUMN_NAMES),
+            "columns": list(DEFAULT_WIQL_FIELDS),
+            "column-names": list(DEFAULT_WIQL_COLUMN_NAMES),
             "open": True,
             "top": DEFAULT_WIQL_TOP,
         }
@@ -60,10 +60,34 @@ def read_config(config_path: Path) -> dict:
         return content if content is not None else {}
 
 
+def _convert_strings_to_lists(config: dict) -> None:
+    """Convert legacy comma-separated string values to YAML lists.
+
+    Modifies config in-place to migrate old string formats to list formats
+    for columns and column-names fields.
+    """
+    sections = ["repo", "build", "wiql"]
+    list_fields = ["columns", "column-names"]
+
+    for section in sections:
+        if section in config and isinstance(config[section], dict):
+            for field in list_fields:
+                value = config[section].get(field)
+                if isinstance(value, str):
+                    # Convert comma-separated string to list
+                    config[section][field] = [item.strip() for item in value.split(",")]
+
+
 def write_config(config_path: Path, config: dict) -> None:
-    """Write config dictionary to YAML file."""
+    """Write config dictionary to YAML file.
+
+    Automatically migrates legacy comma-separated string values to YAML lists.
+    """
     # Ensure config directory exists
     config_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Convert legacy string formats to lists before writing
+    _convert_strings_to_lists(config)
 
     with open(config_path, 'w') as f:
         yaml.dump(config, f)
@@ -83,15 +107,24 @@ class RepoConfig:
 
     @property
     def columns(self) -> list[str]:
-        """Get configured columns for repo list, returns defaults if not set."""
+        """Get configured columns for repo list, returns defaults if not set.
+
+        Supports both YAML list format and legacy comma-separated string format.
+        """
         value = self._data.get("columns")
         if not value:
             return list(DEFAULT_REPO_FIELDS)  # Return copy to avoid mutation
+        # Handle both YAML list and legacy comma-separated string
+        if isinstance(value, list):
+            return value
         return [f.strip() for f in value.split(",")]
 
     @property
     def column_names(self) -> list[str]:
-        """Get configured column names for repo list, returns defaults if not set. Raises error if count mismatches columns."""
+        """Get configured column names for repo list, returns defaults if not set. Raises error if count mismatches columns.
+
+        Supports both YAML list format and legacy comma-separated string format.
+        """
         value = self._data.get("column-names")
         columns = self.columns
 
@@ -101,7 +134,12 @@ class RepoConfig:
                 return list(DEFAULT_REPO_COLUMN_NAMES)
             return list(columns)
 
-        names = [n.strip() for n in value.split(",")]
+        # Handle both YAML list and legacy comma-separated string
+        if isinstance(value, list):
+            names = value
+        else:
+            names = [n.strip() for n in value.split(",")]
+
         if len(names) != len(columns):
             typer.echo(
                 f"Error: Number of column names ({len(names)}) doesn't match "
@@ -133,15 +171,24 @@ class BuildConfig:
 
     @property
     def columns(self) -> list[str]:
-        """Get configured columns for build list, returns defaults if not set."""
+        """Get configured columns for build list, returns defaults if not set.
+
+        Supports both YAML list format and legacy comma-separated string format.
+        """
         value = self._data.get("columns")
         if not value:
             return list(DEFAULT_BUILD_FIELDS)  # Return copy to avoid mutation
+        # Handle both YAML list and legacy comma-separated string
+        if isinstance(value, list):
+            return value
         return [f.strip() for f in value.split(",")]
 
     @property
     def column_names(self) -> list[str]:
-        """Get configured column names for build list, returns defaults if not set. Raises error if count mismatches columns."""
+        """Get configured column names for build list, returns defaults if not set. Raises error if count mismatches columns.
+
+        Supports both YAML list format and legacy comma-separated string format.
+        """
         value = self._data.get("column-names")
         columns = self.columns
 
@@ -151,7 +198,12 @@ class BuildConfig:
                 return list(DEFAULT_BUILD_COLUMN_NAMES)
             return list(columns)
 
-        names = [n.strip() for n in value.split(",")]
+        # Handle both YAML list and legacy comma-separated string
+        if isinstance(value, list):
+            names = value
+        else:
+            names = [n.strip() for n in value.split(",")]
+
         if len(names) != len(columns):
             typer.echo(
                 f"Error: Number of column names ({len(names)}) doesn't match "
@@ -188,15 +240,24 @@ class WiqlConfig:
 
     @property
     def columns(self) -> list[str]:
-        """Get configured columns for WIQL query results, returns defaults if not set."""
+        """Get configured columns for WIQL query results, returns defaults if not set.
+
+        Supports both YAML list format and legacy comma-separated string format.
+        """
         value = self._data.get("columns")
         if not value:
             return list(DEFAULT_WIQL_FIELDS)  # Return copy to avoid mutation
+        # Handle both YAML list and legacy comma-separated string
+        if isinstance(value, list):
+            return value
         return [f.strip() for f in value.split(",")]
 
     @property
     def column_names(self) -> list[str]:
-        """Get configured column names for WIQL query results, returns defaults if not set. Raises error if count mismatches columns."""
+        """Get configured column names for WIQL query results, returns defaults if not set. Raises error if count mismatches columns.
+
+        Supports both YAML list format and legacy comma-separated string format.
+        """
         value = self._data.get("column-names")
         columns = self.columns
 
@@ -206,7 +267,12 @@ class WiqlConfig:
                 return list(DEFAULT_WIQL_COLUMN_NAMES)
             return list(columns)
 
-        names = [n.strip() for n in value.split(",")]
+        # Handle both YAML list and legacy comma-separated string
+        if isinstance(value, list):
+            names = value
+        else:
+            names = [n.strip() for n in value.split(",")]
+
         if len(names) != len(columns):
             typer.echo(
                 f"Error: Number of column names ({len(names)}) doesn't match "

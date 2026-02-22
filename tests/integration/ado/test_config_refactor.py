@@ -206,24 +206,24 @@ class TestRepoConfig:
     """Tests for ado repo config command."""
 
     def test_repo_config_columns(self, temp_config_dir):
-        """Test setting repo columns."""
-        result = runner.invoke(app, ["repo", "config", "--columns", "id,name,web_url"])
+        """Test setting repo columns with multiple --columns options."""
+        result = runner.invoke(app, ["repo", "config", "--columns", "id", "--columns", "name", "--columns", "web_url"])
         assert result.exit_code == 0
-        assert "repo.columns=id,name,web_url" in result.output
+        assert "repo.columns=['id', 'name', 'web_url']" in result.output
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["repo"]["columns"] == "id,name,web_url"
+        assert config["repo"]["columns"] == ["id", "name", "web_url"]
 
     def test_repo_config_column_names(self, temp_config_dir):
-        """Test setting repo column names."""
-        result = runner.invoke(app, ["repo", "config", "--column-names", "ID,Name,URL"])
+        """Test setting repo column names with multiple --column-names options."""
+        result = runner.invoke(app, ["repo", "config", "--column-names", "ID", "--column-names", "Name", "--column-names", "URL"])
         assert result.exit_code == 0
-        assert "repo.column-names=ID,Name,URL" in result.output
+        assert "repo.column-names=['ID', 'Name', 'URL']" in result.output
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["repo"]["column-names"] == "ID,Name,URL"
+        assert config["repo"]["column-names"] == ["ID", "Name", "URL"]
 
     def test_repo_config_open(self, temp_config_dir):
         """Test setting repo open flag."""
@@ -238,24 +238,24 @@ class TestRepoConfig:
         """Test setting multiple repo config options."""
         result = runner.invoke(app, [
             "repo", "config",
-            "--columns", "id,name",
-            "--column-names", "ID,Name",
+            "--columns", "id", "--columns", "name",
+            "--column-names", "ID", "--column-names", "Name",
             "--open", "true"
         ])
         assert result.exit_code == 0
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["repo"]["columns"] == "id,name"
-        assert config["repo"]["column-names"] == "ID,Name"
+        assert config["repo"]["columns"] == ["id", "name"]
+        assert config["repo"]["column-names"] == ["ID", "Name"]
         assert config["repo"]["open"] == True
 
     def test_repo_config_column_count_mismatch(self, temp_config_dir):
         """Test validation when columns and column-names counts don't match."""
         result = runner.invoke(app, [
             "repo", "config",
-            "--columns", "id,name,web_url",
-            "--column-names", "ID,Name"
+            "--columns", "id", "--columns", "name", "--columns", "web_url",
+            "--column-names", "ID", "--column-names", "Name"
         ])
         assert result.exit_code == 1
         assert "column" in result.output.lower()
@@ -271,23 +271,23 @@ class TestBuildConfig:
     """Tests for ado build config command."""
 
     def test_build_config_columns(self, temp_config_dir):
-        """Test setting build columns."""
-        result = runner.invoke(app, ["build", "config", "--columns", "id,build_number,status"])
+        """Test setting build columns with multiple --columns options."""
+        result = runner.invoke(app, ["build", "config", "--columns", "id", "--columns", "build_number", "--columns", "status"])
         assert result.exit_code == 0
-        assert "build.columns=id,build_number,status" in result.output
+        assert "build.columns=['id', 'build_number', 'status']" in result.output
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["build"]["columns"] == "id,build_number,status"
+        assert config["build"]["columns"] == ["id", "build_number", "status"]
 
     def test_build_config_column_names(self, temp_config_dir):
-        """Test setting build column names."""
-        result = runner.invoke(app, ["build", "config", "--column-names", "ID,Number,Status"])
+        """Test setting build column names with multiple --column-names options."""
+        result = runner.invoke(app, ["build", "config", "--column-names", "ID", "--column-names", "Number", "--column-names", "Status"])
         assert result.exit_code == 0
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["build"]["column-names"] == "ID,Number,Status"
+        assert config["build"]["column-names"] == ["ID", "Number", "Status"]
 
     def test_build_config_open(self, temp_config_dir):
         """Test setting build open flag."""
@@ -323,23 +323,23 @@ class TestWiqlConfig:
     """Tests for ado wiql config command."""
 
     def test_wiql_config_columns(self, temp_config_dir):
-        """Test setting wiql columns."""
-        result = runner.invoke(app, ["wiql", "config", "--columns", "id,title,state"])
+        """Test setting wiql columns with multiple --columns options."""
+        result = runner.invoke(app, ["wiql", "config", "--columns", "id", "--columns", "title", "--columns", "state"])
         assert result.exit_code == 0
-        assert "wiql.columns=id,title,state" in result.output
+        assert "wiql.columns=['id', 'title', 'state']" in result.output
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["wiql"]["columns"] == "id,title,state"
+        assert config["wiql"]["columns"] == ["id", "title", "state"]
 
     def test_wiql_config_column_names(self, temp_config_dir):
-        """Test setting wiql column names."""
-        result = runner.invoke(app, ["wiql", "config", "--column-names", "ID,Title,State"])
+        """Test setting wiql column names with multiple --column-names options."""
+        result = runner.invoke(app, ["wiql", "config", "--column-names", "ID", "--column-names", "Title", "--column-names", "State"])
         assert result.exit_code == 0
 
         config_path = temp_config_dir / "ado.yaml"
         config = yaml.safe_load(config_path.read_text())
-        assert config["wiql"]["column-names"] == "ID,Title,State"
+        assert config["wiql"]["column-names"] == ["ID", "Title", "State"]
 
     def test_wiql_config_open(self, temp_config_dir):
         """Test setting wiql open flag."""
@@ -378,23 +378,23 @@ class TestConfigPreservation:
         config = yaml.safe_load(config_file.read_text())
         assert config["org"] == "new-org"
         # Existing values should be preserved
-        assert config["repo"]["columns"] == "id,name"
-        assert config["repo"]["column-names"] == "ID,Name"
+        assert config["repo"]["columns"] == ["id", "name"]
+        assert config["repo"]["column-names"] == ["ID", "Name"]
         assert config["build"]["top"] == 50
 
     def test_repo_config_preserves_other_sections(self, config_file):
         """Test that 'ado repo config' preserves build and wiql settings."""
-        result = runner.invoke(app, ["repo", "config", "--columns", "new,columns"])
+        result = runner.invoke(app, ["repo", "config", "--columns", "new", "--columns", "columns"])
         assert result.exit_code == 0
 
         config = yaml.safe_load(config_file.read_text())
         # Repo should be updated
-        assert config["repo"]["columns"] == "new,columns"
+        assert config["repo"]["columns"] == ["new", "columns"]
         # Column names should be preserved
-        assert config["repo"]["column-names"] == "ID,Name"
+        assert config["repo"]["column-names"] == ["ID", "Name"]
         # Build and wiql should be preserved
-        assert config["build"]["columns"] == "id,build_number"
-        assert config["wiql"]["columns"] == "id,title"
+        assert config["build"]["columns"] == ["id", "build_number"]
+        assert config["wiql"]["columns"] == ["id", "title"]
 
     def test_build_config_preserves_other_sections(self, config_file):
         """Test that 'ado build config' preserves repo and wiql settings."""
@@ -405,8 +405,8 @@ class TestConfigPreservation:
         # Build should be updated
         assert config["build"]["top"] == 25
         # Repo and wiql should be preserved
-        assert config["repo"]["columns"] == "id,name"
-        assert config["wiql"]["columns"] == "id,title"
+        assert config["repo"]["columns"] == ["id", "name"]
+        assert config["wiql"]["columns"] == ["id", "title"]
 
     def test_wiql_config_preserves_other_sections(self, config_file):
         """Test that 'ado wiql config' preserves repo and build settings."""
@@ -417,5 +417,5 @@ class TestConfigPreservation:
         # Wiql should be updated
         assert config["wiql"]["top"] == 75
         # Repo and build should be preserved
-        assert config["repo"]["columns"] == "id,name"
+        assert config["repo"]["columns"] == ["id", "name"]
         assert config["build"]["top"] == 50

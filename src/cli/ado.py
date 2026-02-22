@@ -5,7 +5,7 @@ import typer
 import uuid
 import webbrowser
 import fnmatch
-from typing import Optional
+from typing import Optional, List
 from pathlib import Path
 from rich.console import Console
 from rich.table import Table
@@ -308,8 +308,8 @@ def build_list(
 
 @build_app.command("config")
 def build_config(
-    columns: Optional[str] = typer.Option(None, "--columns", help="Comma-separated list of build columns to display"),
-    column_names: Optional[str] = typer.Option(None, "--column-names", help="Comma-separated list of column display names"),
+    columns: Optional[List[str]] = typer.Option(None, "--columns", help="Build columns to display (can be specified multiple times)"),
+    column_names: Optional[List[str]] = typer.Option(None, "--column-names", help="Column display names (can be specified multiple times)"),
     open_flag: Optional[str] = typer.Option(None, "--open", help="Prompt to open a build after listing (true/false)"),
     top: Optional[int] = typer.Option(None, "--top", help="Default maximum builds to return"),
 ) -> None:
@@ -318,6 +318,10 @@ def build_config(
 
     # Validate and collect updates
     if columns is not None:
+        # Validate empty list
+        if len(columns) == 0:
+            typer.echo("Error: At least one column is required")
+            raise typer.Exit(code=1)
         updates["build.columns"] = columns
     if column_names is not None:
         updates["build.column-names"] = column_names
@@ -334,8 +338,8 @@ def build_config(
 
     # Validate column count match if both provided
     if columns is not None and column_names is not None:
-        col_count = len(columns.split(","))
-        name_count = len(column_names.split(","))
+        col_count = len(columns)
+        name_count = len(column_names)
         if col_count != name_count:
             typer.echo(f"Error: Column count mismatch: {col_count} columns but {name_count} column names")
             raise typer.Exit(code=1)
@@ -437,8 +441,8 @@ def repo_list(
 
 @repo_app.command("config")
 def repo_config(
-    columns: Optional[str] = typer.Option(None, "--columns", help="Comma-separated list of repo columns to display"),
-    column_names: Optional[str] = typer.Option(None, "--column-names", help="Comma-separated list of column display names"),
+    columns: Optional[List[str]] = typer.Option(None, "--columns", help="Repo columns to display (can be specified multiple times)"),
+    column_names: Optional[List[str]] = typer.Option(None, "--column-names", help="Column display names (can be specified multiple times)"),
     open_flag: Optional[str] = typer.Option(None, "--open", help="Prompt to open a repo after listing (true/false)"),
 ) -> None:
     """Configure repository display settings."""
@@ -446,6 +450,10 @@ def repo_config(
 
     # Validate and collect updates
     if columns is not None:
+        # Validate empty list
+        if len(columns) == 0:
+            typer.echo("Error: At least one column is required")
+            raise typer.Exit(code=1)
         updates["repo.columns"] = columns
     if column_names is not None:
         updates["repo.column-names"] = column_names
@@ -457,8 +465,8 @@ def repo_config(
 
     # Validate column count match if both provided
     if columns is not None and column_names is not None:
-        col_count = len(columns.split(","))
-        name_count = len(column_names.split(","))
+        col_count = len(columns)
+        name_count = len(column_names)
         if col_count != name_count:
             typer.echo(f"Error: Column count mismatch: {col_count} columns but {name_count} column names")
             raise typer.Exit(code=1)
@@ -480,8 +488,8 @@ ALIAS_PATTERN = re.compile(r'^[a-zA-Z0-9_-]{1,50}$')
 
 @wiql_app.command("config")
 def wiql_config(
-    columns: Optional[str] = typer.Option(None, "--columns", help="Comma-separated list of WIQL columns to display"),
-    column_names: Optional[str] = typer.Option(None, "--column-names", help="Comma-separated list of column display names"),
+    columns: Optional[List[str]] = typer.Option(None, "--columns", help="WIQL columns to display (can be specified multiple times)"),
+    column_names: Optional[List[str]] = typer.Option(None, "--column-names", help="Column display names (can be specified multiple times)"),
     open_flag: Optional[str] = typer.Option(None, "--open", help="Prompt to open a work item after query (true/false)"),
     top: Optional[int] = typer.Option(None, "--top", help="Default maximum work items to return"),
 ) -> None:
@@ -490,6 +498,10 @@ def wiql_config(
 
     # Validate and collect updates
     if columns is not None:
+        # Validate empty list
+        if len(columns) == 0:
+            typer.echo("Error: At least one column is required")
+            raise typer.Exit(code=1)
         updates["wiql.columns"] = columns
     if column_names is not None:
         updates["wiql.column-names"] = column_names
@@ -506,8 +518,8 @@ def wiql_config(
 
     # Validate column count match if both provided
     if columns is not None and column_names is not None:
-        col_count = len(columns.split(","))
-        name_count = len(column_names.split(","))
+        col_count = len(columns)
+        name_count = len(column_names)
         if col_count != name_count:
             typer.echo(f"Error: Column count mismatch: {col_count} columns but {name_count} column names")
             raise typer.Exit(code=1)
