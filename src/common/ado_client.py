@@ -4,6 +4,7 @@ from typing import Optional, List
 from azure.devops.connection import Connection
 from azure.devops.v7_0.git.git_client import GitClient
 from azure.devops.v7_0.git.models import GitRepository
+from azure.devops.v7_0.work_item_tracking.work_item_tracking_client import WorkItemTrackingClient
 from msrest.authentication import BasicAuthentication
 
 from src.common.ado_config import AdoConfig
@@ -28,6 +29,7 @@ class AdoClient:
         self._connection = self._create_connection()
         self._git_client = self._connection.clients.get_git_client()
         self._build_client = self._connection.clients.get_build_client()
+        self._wit_client: WorkItemTrackingClient = self._connection.clients.get_work_item_tracking_client()
 
     def _create_connection(self) -> Connection:
         """Create Azure DevOps connection with authentication."""
@@ -115,6 +117,44 @@ class AdoClient:
                 top=top,
             )
             return builds
+        except Exception as e:
+            self._handle_sdk_exception(e)
+
+    def execute_query_by_id(self, query_id: str, top: int = 50) -> list:
+        """
+        Execute a saved WIQL query by ID.
+
+        Args:
+            query_id: The query GUID
+            top: Maximum number of work items to return (default: 50)
+
+        Returns:
+            List of WorkItem objects
+
+        Raises:
+            AdoClientError: If API request fails
+            AdoAuthError: If authentication fails
+            AdoNotFoundError: If query not found
+        """
+        try:
+            # Execute the query by ID
+            result = self._wit_client.query_by_id(query_id)
+
+            if not result or not result.work_items:
+                return []
+
+            # Limit results based on top parameter
+            work_items = result.work_items[:top] if top else result.work_items
+
+            # Fetch full work item details for each reference
+            work_item_ids = [wi.id for wi in work_items]
+            if work_item_ids:
+                full_work_items = self._wit_client.get_work_items(
+                    ids=work_item_ids,
+                    project=self.config.project
+                )
+                return full_work_items
+            return []
         except Exception as e:
             self._handle_sdk_exception(e)
 

@@ -19,3 +19,18 @@ class AdoNotFoundError(AdoClientError):
 class AdoConfigError(AdoClientError):
     """Configuration error (missing PAT, org, project, etc.)."""
     pass
+
+
+class DuplicateAliasError(AdoClientError):
+    """Alias already exists."""
+    pass
+
+
+class AliasNotFoundError(AdoClientError):
+    """Alias not found."""
+    pass
+
+
+class InvalidQueryIdError(AdoClientError):
+    """Query ID is not a valid UUID."""
+    pass

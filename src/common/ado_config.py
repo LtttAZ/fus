@@ -22,6 +22,10 @@ DEFAULT_BUILD_FIELDS = ["id", "build_number", "status", "result", "definition.na
 DEFAULT_BUILD_COLUMN_NAMES = ["Build ID", "Number", "Status", "Result", "Pipeline", "Branch", "Queued", "Finished"]
 DEFAULT_BUILD_TOP = 50
 
+DEFAULT_WIQL_FIELDS = ["id", "title", "type", "state", "assigned_to"]
+DEFAULT_WIQL_COLUMN_NAMES = ["ID", "Title", "Type", "State", "Assigned"]
+DEFAULT_WIQL_TOP = 50
+
 
 def get_default_config() -> dict:
     """Return default config dict (only keys that have defaults)."""
@@ -37,6 +41,12 @@ def get_default_config() -> dict:
             "column-names": ",".join(DEFAULT_BUILD_COLUMN_NAMES),
             "open": True,
             "top": DEFAULT_BUILD_TOP,
+        },
+        "wiql": {
+            "columns": ",".join(DEFAULT_WIQL_FIELDS),
+            "column-names": ",".join(DEFAULT_WIQL_COLUMN_NAMES),
+            "open": True,
+            "top": DEFAULT_WIQL_TOP,
         }
     }
 
@@ -164,6 +174,61 @@ class BuildConfig:
         return int(self._data.get("top", DEFAULT_BUILD_TOP))
 
 
+class WiqlConfig:
+    """WIQL query-specific configuration."""
+
+    def __init__(self, wiql_data: dict):
+        """
+        Initialize WIQL config.
+
+        Args:
+            wiql_data: Dictionary containing WIQL-specific config
+        """
+        self._data = wiql_data
+
+    @property
+    def columns(self) -> list[str]:
+        """Get configured columns for WIQL query results, returns defaults if not set."""
+        value = self._data.get("columns")
+        if not value:
+            return list(DEFAULT_WIQL_FIELDS)  # Return copy to avoid mutation
+        return [f.strip() for f in value.split(",")]
+
+    @property
+    def column_names(self) -> list[str]:
+        """Get configured column names for WIQL query results, returns defaults if not set. Raises error if count mismatches columns."""
+        value = self._data.get("column-names")
+        columns = self.columns
+
+        if not value:
+            # If columns are also default, use DEFAULT_WIQL_COLUMN_NAMES; otherwise use field names
+            if self._data.get("columns") is None:
+                return list(DEFAULT_WIQL_COLUMN_NAMES)
+            return list(columns)
+
+        names = [n.strip() for n in value.split(",")]
+        if len(names) != len(columns):
+            typer.echo(
+                f"Error: Number of column names ({len(names)}) doesn't match "
+                f"number of columns ({len(columns)})."
+            )
+            raise typer.Exit(code=1)
+        return names
+
+    @property
+    def open(self) -> bool:
+        """Get whether to prompt to open a work item after query execution, defaults to True."""
+        value = self._data.get("open")
+        if value is None:
+            return True
+        return bool(value)
+
+    @property
+    def top(self) -> int:
+        """Get maximum work items to return from WIQL query, defaults to 50."""
+        return int(self._data.get("top", DEFAULT_WIQL_TOP))
+
+
 class AdoConfig:
     """ADO configuration with validation and error handling."""
 
@@ -173,6 +238,7 @@ class AdoConfig:
         self._data = read_config(self.config_path)
         self._repo_config = None
         self._build_config = None
+        self._wiql_config = None
 
     @property
     def server(self) -> str:
@@ -222,3 +288,11 @@ class AdoConfig:
             build_data = self._data.get("build", {})
             self._build_config = BuildConfig(build_data)
         return self._build_config
+
+    @property
+    def wiql(self) -> WiqlConfig:
+        """Get WIQL query-specific configuration."""
+        if self._wiql_config is None:
+            wiql_data = self._data.get("wiql", {})
+            self._wiql_config = WiqlConfig(wiql_data)
+        return self._wiql_config

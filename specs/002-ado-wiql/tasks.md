@@ -40,8 +40,8 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T001 [P] Create tests/integration/ado/ directory for WIQL integration tests
-- [ ] T002 [P] Verify azure-devops SDK includes WorkItemTrackingClient (check imports)
+- [X] T001 [P] Create tests/integration/ado/ directory for WIQL integration tests
+- [X] T002 [P] Verify azure-devops SDK includes WorkItemTrackingClient (check imports)
 
 ---
 
@@ -53,10 +53,10 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T003 Create WiqlAlias model in src/common/ado_wiql_store.py with Peewee ORM
-- [ ] T004 Implement save_alias(), list_aliases(), remove_alias(), get_query_id() in src/common/ado_wiql_store.py
-- [ ] T005 Extend AdoClient with execute_query_by_id() method in src/common/ado_client.py
-- [ ] T006 Add wiql configuration properties to AdoConfig in src/common/ado_config.py
+- [X] T003 Create WiqlAlias model in src/common/ado_wiql_store.py with Peewee ORM
+- [X] T004 Implement save_alias(), list_aliases(), remove_alias(), get_query_id() in src/common/ado_wiql_store.py
+- [X] T005 Extend AdoClient with execute_query_by_id() method in src/common/ado_client.py
+- [X] T006 Add wiql configuration properties to AdoConfig in src/common/ado_config.py
 
 ---
 
@@ -70,12 +70,12 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T007 [US1] Add `ado wiql save` command to src/cli/ado.py with --alias and --query-id options
-- [ ] T008 [US1] Add `ado wiql list` command to src/cli/ado.py displaying aliases in table format
-- [ ] T009 [US1] Add `ado wiql remove` command to src/cli/ado.py with --alias option
-- [ ] T010 [US1] Implement alias name validation (alphanumeric, hyphens, underscores, max 50 chars)
-- [ ] T011 [US1] Implement query ID UUID format validation
-- [ ] T012 [US1] Add duplicate alias error handling with helpful message
+- [X] T007 [US1] Add `ado wiql save` command to src/cli/ado.py with --alias and --query-id options
+- [X] T008 [US1] Add `ado wiql list` command to src/cli/ado.py displaying aliases in table format
+- [X] T009 [US1] Add `ado wiql remove` command to src/cli/ado.py with --alias option
+- [X] T010 [US1] Implement alias name validation (alphanumeric, hyphens, underscores, max 50 chars)
+- [X] T011 [US1] Implement query ID UUID format validation
+- [X] T012 [US1] Add duplicate alias error handling with helpful message
 
 ---
 
@@ -89,13 +89,13 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T013 [US2] Add `ado wiql` base command with --alias option to src/cli/ado.py
-- [ ] T014 [US2] Implement work item table display using Rich library in src/cli/ado.py
-- [ ] T015 [US2] Add --top parameter support with default from config (default 50)
-- [ ] T016 [US2] Add --open flag for interactive work item selection and browser opening
-- [ ] T017 [US2] Handle "alias not found" error with list of available aliases
-- [ ] T018 [US2] Handle "no work items found" message for empty queries
-- [ ] T019 [US2] Add ADO_PAT validation before API calls
+- [X] T013 [US2] Add `ado wiql` base command with --alias option to src/cli/ado.py
+- [X] T014 [US2] Implement work item table display using Rich library in src/cli/ado.py
+- [X] T015 [US2] Add --top parameter support with default from config (default 50)
+- [X] T016 [US2] Add --open flag for interactive work item selection and browser opening
+- [X] T017 [US2] Handle "alias not found" error with list of available aliases
+- [X] T018 [US2] Handle "no work items found" message for empty queries
+- [X] T019 [US2] Add ADO_PAT validation before API calls
 
 ---
 
@@ -109,9 +109,9 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T020 [US3] Add --query-id option to `ado wiql` command in src/cli/ado.py
-- [ ] T021 [US3] Handle mutual exclusivity of --alias and --query-id (error if both provided)
-- [ ] T022 [US3] Add error when neither --alias nor --query-id is provided
+- [X] T020 [US3] Add --query-id option to `ado wiql` command in src/cli/ado.py
+- [X] T021 [US3] Handle mutual exclusivity of --alias and --query-id (error if both provided)
+- [X] T022 [US3] Add error when neither --alias nor --query-id is provided
 
 ---
 
@@ -121,12 +121,12 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T023 Add WIQL-specific exceptions to src/common/ado_exceptions.py (DuplicateAliasError, AliasNotFoundError, InvalidQueryIdError)
-- [ ] T024 Create tests/integration/ado/test_wiql_save.py with tests for save, duplicate handling, validation
-- [ ] T025 Create tests/integration/ado/test_wiql_list.py with tests for list and empty list scenarios
-- [ ] T026 Create tests/integration/ado/test_wiql_remove.py with tests for remove and idempotent removal
-- [ ] T027 Create tests/integration/ado/test_wiql_execute.py with tests for alias execution, query-id execution, --top, --open
-- [ ] T028 Create tests/unit/test_ado_wiql_store.py with unit tests for storage operations
+- [X] T023 Add WIQL-specific exceptions to src/common/ado_exceptions.py (DuplicateAliasError, AliasNotFoundError, InvalidQueryIdError)
+- [X] T024 Create tests/integration/ado/test_wiql_save.py with tests for save, duplicate handling, validation
+- [X] T025 Create tests/integration/ado/test_wiql_list.py with tests for list and empty list scenarios
+- [X] T026 Create tests/integration/ado/test_wiql_remove.py with tests for remove and idempotent removal
+- [X] T027 Create tests/integration/ado/test_wiql_execute.py with tests for alias execution, query-id execution, --top, --open
+- [X] T028 Create tests/unit/test_ado_wiql_store.py with unit tests for storage operations
 
 ---
 
