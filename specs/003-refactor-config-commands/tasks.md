@@ -41,8 +41,8 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T001 [P] Create tests/integration/ado/ directory if not exists
-- [ ] T002 [P] Create tests/integration/ado/test_config_refactor.py test file with test skeletons
+- [X] T001 [P] Create tests/integration/ado/ directory if not exists
+- [X] T002 [P] Create tests/integration/ado/test_config_refactor.py test file with test skeletons
 
 ---
 
@@ -54,7 +54,7 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T003 Extract reusable config update helper in src/cli/ado.py for subcommand config operations
+- [X] T003 Extract reusable config update helper in src/cli/ado.py for subcommand config operations
 
 ---
 
@@ -68,10 +68,10 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T004 [US1] Remove --repo.*, --build.*, --wiql.* options from config_set() function in src/cli/ado.py
-- [ ] T005 [US1] Add validation in config_set() to reject old-style options with helpful error messages in src/cli/ado.py
-- [ ] T006 [US1] Update config_set() help text to only show --project, --org, --server in src/cli/ado.py
-- [ ] T007 [US1] Add integration tests for simplified global config in tests/integration/ado/test_config_refactor.py
+- [X] T004 [US1] Remove --repo.*, --build.*, --wiql.* options from config_set() function in src/cli/ado.py
+- [X] T005 [US1] Add validation in config_set() to reject old-style options with helpful error messages in src/cli/ado.py
+- [X] T006 [US1] Update config_set() help text to only show --project, --org, --server in src/cli/ado.py
+- [X] T007 [US1] Add integration tests for simplified global config in tests/integration/ado/test_config_refactor.py
 
 ---
 
@@ -85,9 +85,9 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T008 [US2] Add repo_config Typer subcommand to repo_app in src/cli/ado.py with --columns, --column-names, --open options
-- [ ] T009 [US2] Implement repo config validation (columns/column-names count match, open is true/false) in src/cli/ado.py
-- [ ] T010 [US2] Add integration tests for repo config command in tests/integration/ado/test_config_refactor.py
+- [X] T008 [US2] Add repo_config Typer subcommand to repo_app in src/cli/ado.py with --columns, --column-names, --open options
+- [X] T009 [US2] Implement repo config validation (columns/column-names count match, open is true/false) in src/cli/ado.py
+- [X] T010 [US2] Add integration tests for repo config command in tests/integration/ado/test_config_refactor.py
 
 ---
 
@@ -101,9 +101,9 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T011 [US3] Add build_config Typer subcommand to build_app in src/cli/ado.py with --columns, --column-names, --open, --top options
-- [ ] T012 [US3] Implement build config validation (columns/column-names count match, open is true/false, top is positive int) in src/cli/ado.py
-- [ ] T013 [US3] Add integration tests for build config command in tests/integration/ado/test_config_refactor.py
+- [X] T011 [US3] Add build_config Typer subcommand to build_app in src/cli/ado.py with --columns, --column-names, --open, --top options
+- [X] T012 [US3] Implement build config validation (columns/column-names count match, open is true/false, top is positive int) in src/cli/ado.py
+- [X] T013 [US3] Add integration tests for build config command in tests/integration/ado/test_config_refactor.py
 
 ---
 
@@ -117,9 +117,9 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T014 [US4] Add wiql_config Typer subcommand to wiql_app in src/cli/ado.py with --columns, --column-names, --open, --top options
-- [ ] T015 [US4] Implement wiql config validation (columns/column-names count match, open is true/false, top is positive int) in src/cli/ado.py
-- [ ] T016 [US4] Add integration tests for wiql config command in tests/integration/ado/test_config_refactor.py
+- [X] T014 [US4] Add wiql_config Typer subcommand to wiql_app in src/cli/ado.py with --columns, --column-names, --open, --top options
+- [X] T015 [US4] Implement wiql config validation (columns/column-names count match, open is true/false, top is positive int) in src/cli/ado.py
+- [X] T016 [US4] Add integration tests for wiql config command in tests/integration/ado/test_config_refactor.py
 
 ---
 
@@ -129,10 +129,10 @@ Phase 1 (Setup) → Phase 2 (Foundational) → Phase 3 (US1) → Phase 4 (US2) �
 
 ### Tasks
 
-- [ ] T017 Add integration tests for old-style option error messages in tests/integration/ado/test_config_refactor.py
-- [ ] T018 Add integration tests for config file preservation (existing values not modified) in tests/integration/ado/test_config_refactor.py
-- [ ] T019 Verify all help messages are clear and consistent in src/cli/ado.py
-- [ ] T020 Run full test suite to ensure no regressions in existing functionality
+- [X] T017 Add integration tests for old-style option error messages in tests/integration/ado/test_config_refactor.py
+- [X] T018 Add integration tests for config file preservation (existing values not modified) in tests/integration/ado/test_config_refactor.py
+- [X] T019 Verify all help messages are clear and consistent in src/cli/ado.py
+- [X] T020 Run full test suite to ensure no regressions in existing functionality
 
 ---
 

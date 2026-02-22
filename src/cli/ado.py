@@ -50,6 +50,33 @@ def set_nested_value(config: dict, key: str, value: str) -> None:
     current[parts[-1]] = value
 
 
+def update_config_and_save(updates: dict) -> str:
+    """Update config with nested values and save to file.
+
+    Args:
+        updates: Dictionary of key-value pairs to update.
+                 Keys can use dot notation (e.g., "repo.columns").
+
+    Returns:
+        String representation of saved updates for display.
+    """
+    config_path = get_config_path()
+    existing_config = read_config(config_path)
+
+    # Process updates
+    for key, value in updates.items():
+        if "." in key:
+            set_nested_value(existing_config, key, value)
+        else:
+            existing_config[key] = value
+
+    # Write updated config
+    write_config(config_path, existing_config)
+
+    # Return updates string for display
+    return ", ".join(f"{key}={value}" for key, value in updates.items())
+
+
 @config_app.command("init")
 def config_init() -> None:
     """Initialize configuration file with default values."""
@@ -76,19 +103,45 @@ def config_set(
     project: Optional[str] = typer.Option(None, "--project", help="Azure DevOps project name"),
     org: Optional[str] = typer.Option(None, "--org", help="Azure DevOps organization name"),
     server: Optional[str] = typer.Option(None, "--server", help="Azure DevOps server URL"),
-    repo_columns: Optional[str] = typer.Option(None, "--repo.columns", help="Comma-separated list of repo columns to display"),
-    repo_column_names: Optional[str] = typer.Option(None, "--repo.column-names", help="Comma-separated list of repo column display names"),
-    repo_open: Optional[str] = typer.Option(None, "--repo.open", help="Prompt to open a repo after listing by default (true/false)"),
-    build_columns: Optional[str] = typer.Option(None, "--build.columns", help="Comma-separated list of build columns to display"),
-    build_column_names: Optional[str] = typer.Option(None, "--build.column-names", help="Comma-separated list of build column display names"),
-    build_open: Optional[str] = typer.Option(None, "--build.open", help="Prompt to open a build after listing by default (true/false)"),
-    build_top: Optional[str] = typer.Option(None, "--build.top", help="Default max builds to return"),
-    wiql_columns: Optional[str] = typer.Option(None, "--wiql.columns", help="Comma-separated list of WIQL columns to display"),
-    wiql_column_names: Optional[str] = typer.Option(None, "--wiql.column-names", help="Comma-separated list of WIQL column display names"),
-    wiql_open: Optional[str] = typer.Option(None, "--wiql.open", help="Prompt to open a work item after query execution by default (true/false)"),
-    wiql_top: Optional[str] = typer.Option(None, "--wiql.top", help="Default max work items to return from WIQL queries"),
+    repo_columns: Optional[str] = typer.Option(None, "--repo.columns", hidden=True),
+    repo_column_names: Optional[str] = typer.Option(None, "--repo.column-names", hidden=True),
+    repo_open: Optional[str] = typer.Option(None, "--repo.open", hidden=True),
+    build_columns: Optional[str] = typer.Option(None, "--build.columns", hidden=True),
+    build_column_names: Optional[str] = typer.Option(None, "--build.column-names", hidden=True),
+    build_open: Optional[str] = typer.Option(None, "--build.open", hidden=True),
+    build_top: Optional[str] = typer.Option(None, "--build.top", hidden=True),
+    wiql_columns: Optional[str] = typer.Option(None, "--wiql.columns", hidden=True),
+    wiql_column_names: Optional[str] = typer.Option(None, "--wiql.column-names", hidden=True),
+    wiql_open: Optional[str] = typer.Option(None, "--wiql.open", hidden=True),
+    wiql_top: Optional[str] = typer.Option(None, "--wiql.top", hidden=True),
 ) -> None:
-    """Set configuration values."""
+    """Set global configuration values (org, project, server).
+
+    For domain-specific settings, use:
+    - 'ado repo config' for repository display settings
+    - 'ado build config' for build display settings
+    - 'ado wiql config' for WIQL query display settings
+    """
+    # Check for old-style options and show helpful error messages
+    old_options = [
+        ("--repo.columns", repo_columns, "ado repo config --columns"),
+        ("--repo.column-names", repo_column_names, "ado repo config --column-names"),
+        ("--repo.open", repo_open, "ado repo config --open"),
+        ("--build.columns", build_columns, "ado build config --columns"),
+        ("--build.column-names", build_column_names, "ado build config --column-names"),
+        ("--build.open", build_open, "ado build config --open"),
+        ("--build.top", build_top, "ado build config --top"),
+        ("--wiql.columns", wiql_columns, "ado wiql config --columns"),
+        ("--wiql.column-names", wiql_column_names, "ado wiql config --column-names"),
+        ("--wiql.open", wiql_open, "ado wiql config --open"),
+        ("--wiql.top", wiql_top, "ado wiql config --top"),
+    ]
+
+    for option_name, value, new_command in old_options:
+        if value is not None:
+            typer.echo(f"Error: {option_name} is no longer supported. Use '{new_command}' instead.")
+            raise typer.Exit(code=1)
+
     # Collect provided options
     updates = {}
     if project is not None:
@@ -98,88 +151,13 @@ def config_set(
     if server is not None:
         updates["server"] = server
 
-    # Read existing config
-    config_path = get_config_path()
-    existing_config = read_config(config_path)
-
-    # Process top-level updates
-    existing_config.update(updates)
-
-    # Process nested repo config
-    if repo_columns is not None:
-        set_nested_value(existing_config, "repo.columns", repo_columns)
-        updates["repo.columns"] = repo_columns
-    if repo_column_names is not None:
-        set_nested_value(existing_config, "repo.column-names", repo_column_names)
-        updates["repo.column-names"] = repo_column_names
-    if repo_open is not None:
-        if repo_open.lower() not in ("true", "false"):
-            typer.echo("Error: --repo.open must be 'true' or 'false'")
-            raise typer.Exit(code=1)
-        value = repo_open.lower() == "true"
-        set_nested_value(existing_config, "repo.open", value)
-        updates["repo.open"] = repo_open
-
-    # Process nested build config
-    if build_columns is not None:
-        set_nested_value(existing_config, "build.columns", build_columns)
-        updates["build.columns"] = build_columns
-    if build_column_names is not None:
-        set_nested_value(existing_config, "build.column-names", build_column_names)
-        updates["build.column-names"] = build_column_names
-    if build_open is not None:
-        if build_open.lower() not in ("true", "false"):
-            typer.echo("Error: --build.open must be 'true' or 'false'")
-            raise typer.Exit(code=1)
-        value = build_open.lower() == "true"
-        set_nested_value(existing_config, "build.open", value)
-        updates["build.open"] = build_open
-    if build_top is not None:
-        try:
-            top_value = int(build_top)
-            if top_value < 1:
-                raise ValueError
-        except ValueError:
-            typer.echo("Error: --build.top must be a positive integer")
-            raise typer.Exit(code=1)
-        set_nested_value(existing_config, "build.top", top_value)
-        updates["build.top"] = build_top
-
-    # Process nested wiql config
-    if wiql_columns is not None:
-        set_nested_value(existing_config, "wiql.columns", wiql_columns)
-        updates["wiql.columns"] = wiql_columns
-    if wiql_column_names is not None:
-        set_nested_value(existing_config, "wiql.column-names", wiql_column_names)
-        updates["wiql.column-names"] = wiql_column_names
-    if wiql_open is not None:
-        if wiql_open.lower() not in ("true", "false"):
-            typer.echo("Error: --wiql.open must be 'true' or 'false'")
-            raise typer.Exit(code=1)
-        value = wiql_open.lower() == "true"
-        set_nested_value(existing_config, "wiql.open", value)
-        updates["wiql.open"] = wiql_open
-    if wiql_top is not None:
-        try:
-            top_value = int(wiql_top)
-            if top_value < 1:
-                raise ValueError
-        except ValueError:
-            typer.echo("Error: --wiql.top must be a positive integer")
-            raise typer.Exit(code=1)
-        set_nested_value(existing_config, "wiql.top", top_value)
-        updates["wiql.top"] = wiql_top
-
     # Check that at least one option was provided
     if not updates:
         typer.echo("At least one configuration option must be provided")
         raise typer.Exit(code=1)
 
-    # Write updated config
-    write_config(config_path, existing_config)
-
-    # Display success message
-    updates_str = ", ".join(f"{key}={value}" for key, value in updates.items())
+    # Update and save config
+    updates_str = update_config_and_save(updates)
     typer.echo(f"Configuration saved: {updates_str}")
 
 
@@ -328,6 +306,50 @@ def build_list(
                 typer.echo("Invalid input.")
 
 
+@build_app.command("config")
+def build_config(
+    columns: Optional[str] = typer.Option(None, "--columns", help="Comma-separated list of build columns to display"),
+    column_names: Optional[str] = typer.Option(None, "--column-names", help="Comma-separated list of column display names"),
+    open_flag: Optional[str] = typer.Option(None, "--open", help="Prompt to open a build after listing (true/false)"),
+    top: Optional[int] = typer.Option(None, "--top", help="Default maximum builds to return"),
+) -> None:
+    """Configure build display settings."""
+    updates = {}
+
+    # Validate and collect updates
+    if columns is not None:
+        updates["build.columns"] = columns
+    if column_names is not None:
+        updates["build.column-names"] = column_names
+    if open_flag is not None:
+        if open_flag.lower() not in ("true", "false"):
+            typer.echo("Error: --open must be 'true' or 'false'")
+            raise typer.Exit(code=1)
+        updates["build.open"] = open_flag.lower() == "true"
+    if top is not None:
+        if top < 1:
+            typer.echo("Error: --top must be a positive integer")
+            raise typer.Exit(code=1)
+        updates["build.top"] = top
+
+    # Validate column count match if both provided
+    if columns is not None and column_names is not None:
+        col_count = len(columns.split(","))
+        name_count = len(column_names.split(","))
+        if col_count != name_count:
+            typer.echo(f"Error: Column count mismatch: {col_count} columns but {name_count} column names")
+            raise typer.Exit(code=1)
+
+    # Check that at least one option was provided
+    if not updates:
+        typer.echo("At least one configuration option must be provided")
+        raise typer.Exit(code=1)
+
+    # Update and save config
+    updates_str = update_config_and_save(updates)
+    typer.echo(f"Configuration saved: {updates_str}")
+
+
 @repo_app.command("list")
 def repo_list(
     pattern: Optional[str] = typer.Option(None, "--pattern", "--patt", help="Filter repositories by name using glob pattern"),
@@ -413,9 +435,91 @@ def repo_list(
         raise typer.Exit(code=1)
 
 
+@repo_app.command("config")
+def repo_config(
+    columns: Optional[str] = typer.Option(None, "--columns", help="Comma-separated list of repo columns to display"),
+    column_names: Optional[str] = typer.Option(None, "--column-names", help="Comma-separated list of column display names"),
+    open_flag: Optional[str] = typer.Option(None, "--open", help="Prompt to open a repo after listing (true/false)"),
+) -> None:
+    """Configure repository display settings."""
+    updates = {}
+
+    # Validate and collect updates
+    if columns is not None:
+        updates["repo.columns"] = columns
+    if column_names is not None:
+        updates["repo.column-names"] = column_names
+    if open_flag is not None:
+        if open_flag.lower() not in ("true", "false"):
+            typer.echo("Error: --open must be 'true' or 'false'")
+            raise typer.Exit(code=1)
+        updates["repo.open"] = open_flag.lower() == "true"
+
+    # Validate column count match if both provided
+    if columns is not None and column_names is not None:
+        col_count = len(columns.split(","))
+        name_count = len(column_names.split(","))
+        if col_count != name_count:
+            typer.echo(f"Error: Column count mismatch: {col_count} columns but {name_count} column names")
+            raise typer.Exit(code=1)
+
+    # Check that at least one option was provided
+    if not updates:
+        typer.echo("At least one configuration option must be provided")
+        raise typer.Exit(code=1)
+
+    # Update and save config
+    updates_str = update_config_and_save(updates)
+    typer.echo(f"Configuration saved: {updates_str}")
+
+
 # WIQL Query Commands
 
 ALIAS_PATTERN = re.compile(r'^[a-zA-Z0-9_-]{1,50}$')
+
+
+@wiql_app.command("config")
+def wiql_config(
+    columns: Optional[str] = typer.Option(None, "--columns", help="Comma-separated list of WIQL columns to display"),
+    column_names: Optional[str] = typer.Option(None, "--column-names", help="Comma-separated list of column display names"),
+    open_flag: Optional[str] = typer.Option(None, "--open", help="Prompt to open a work item after query (true/false)"),
+    top: Optional[int] = typer.Option(None, "--top", help="Default maximum work items to return"),
+) -> None:
+    """Configure WIQL query display settings."""
+    updates = {}
+
+    # Validate and collect updates
+    if columns is not None:
+        updates["wiql.columns"] = columns
+    if column_names is not None:
+        updates["wiql.column-names"] = column_names
+    if open_flag is not None:
+        if open_flag.lower() not in ("true", "false"):
+            typer.echo("Error: --open must be 'true' or 'false'")
+            raise typer.Exit(code=1)
+        updates["wiql.open"] = open_flag.lower() == "true"
+    if top is not None:
+        if top < 1:
+            typer.echo("Error: --top must be a positive integer")
+            raise typer.Exit(code=1)
+        updates["wiql.top"] = top
+
+    # Validate column count match if both provided
+    if columns is not None and column_names is not None:
+        col_count = len(columns.split(","))
+        name_count = len(column_names.split(","))
+        if col_count != name_count:
+            typer.echo(f"Error: Column count mismatch: {col_count} columns but {name_count} column names")
+            raise typer.Exit(code=1)
+
+    # Check that at least one option was provided
+    if not updates:
+        typer.echo("At least one configuration option must be provided")
+        raise typer.Exit(code=1)
+
+    # Update and save config
+    updates_str = update_config_and_save(updates)
+    typer.echo(f"Configuration saved: {updates_str}")
 
 
 def validate_alias_name(alias: str) -> None:
