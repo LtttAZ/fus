@@ -13,8 +13,11 @@ DEFAULT_REPO_COLUMN_NAMES = ["repo_id", "repo_name"]
 
 
 def get_config_path() -> Path:
-    """Get the path to the ado.yaml config file."""
-    config_dir = Path(user_config_dir("fus"))
+    """Get the path to the ado.yaml config file.
+
+    Uses ~/.fus/ directory in user's home directory for cross-platform consistency.
+    """
+    config_dir = Path.home() / ".fus"
     return config_dir / "ado.yaml"
 
 
@@ -84,13 +87,21 @@ def write_config(config_path: Path, config: dict) -> None:
     Automatically migrates legacy comma-separated string values to YAML lists.
     """
     # Ensure config directory exists
-    config_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        config_path.parent.mkdir(parents=True, exist_ok=True)
+    except PermissionError:
+        typer.echo(f"Error: Cannot create config directory at {config_path.parent}. Check permissions.")
+        raise typer.Exit(code=1)
 
     # Convert legacy string formats to lists before writing
     _convert_strings_to_lists(config)
 
-    with open(config_path, 'w') as f:
-        yaml.dump(config, f)
+    try:
+        with open(config_path, 'w') as f:
+            yaml.dump(config, f)
+    except PermissionError:
+        typer.echo(f"Error: Cannot write config file at {config_path}. Check permissions.")
+        raise typer.Exit(code=1)
 
 
 class RepoConfig:

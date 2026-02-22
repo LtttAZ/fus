@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 def get_config_path(config_dir: str) -> Path:
     """Get the path to ado.yaml config file."""
-    return Path(config_dir) / "ado.yaml"
+    return Path(config_dir) / ".fus" / "ado.yaml"
 
 
 def read_config(config_path: Path) -> dict:
@@ -186,16 +186,16 @@ class TestConfigSetDirectoryCreation:
         from src.cli.ado import app
 
         # Ensure the directory doesn't exist
-        config_dir = Path(temp_config_dir) / "fus"
-        assert not config_dir.exists()
+        home_dir = Path(temp_config_dir)
+        assert not (home_dir / ".fus").exists()
 
-        with patch('src.common.ado_config.user_config_dir', return_value=str(config_dir)):
+        with patch('pathlib.Path.home', return_value=home_dir):
             result = runner.invoke(app, ["config", "set", "--project", "MyProject"])
 
         assert result.exit_code == 0
-        assert config_dir.exists()
+        assert (home_dir / ".fus").exists()
 
-        config_path = config_dir / "ado.yaml"
+        config_path = home_dir / ".fus" / "ado.yaml"
         assert config_path.exists()
 
 

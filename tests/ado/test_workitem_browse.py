@@ -25,14 +25,14 @@ def runner():
 
 @pytest.fixture
 def mock_config_dir(temp_config_dir):
-    """Mock platformdirs.user_config_dir to return temp directory."""
-    with patch('src.common.ado_config.user_config_dir', return_value=temp_config_dir):
+    """Mock Path.home() to return temp directory."""
+    with patch('pathlib.Path.home', return_value=Path(temp_config_dir)):
         yield temp_config_dir
 
 
 def get_config_path(config_dir: str) -> Path:
     """Get the path to ado.yaml config file."""
-    return Path(config_dir) / "ado.yaml"
+    return Path(config_dir) / ".fus" / "ado.yaml"
 
 
 def write_config(config_path: Path, config: dict) -> None:

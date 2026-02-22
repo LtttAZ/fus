@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 def get_config_path(config_dir: str) -> Path:
     """Helper to get config path in temp directory."""
-    return Path(config_dir) / "ado.yaml"
+    return Path(config_dir) / ".fus" / "ado.yaml"
 
 
 def write_config(config_path: Path, config: dict) -> None:
@@ -61,12 +61,12 @@ class TestConfigInitSuccess:
         non_existent_dir = Path(temp_config_dir) / "subdir"
         assert not non_existent_dir.exists()
 
-        with patch('src.common.ado_config.user_config_dir', return_value=str(non_existent_dir)):
+        with patch('pathlib.Path.home', return_value=non_existent_dir):
             result = runner.invoke(app, ["config", "init"])
 
         assert result.exit_code == 0
         assert non_existent_dir.exists()
-        assert (non_existent_dir / "ado.yaml").exists()
+        assert (non_existent_dir / ".fus" / "ado.yaml").exists()
 
     def test_init_output_message(self, runner, mock_config_dir):
         """Test that init displays success message with config path."""

@@ -25,7 +25,7 @@
 
 **Goal**: Ensure implementation environment is ready
 
-- [ ] T001 Review current implementation of `get_config_path()` in `src/common/ado_config.py`
+- [X] T001 Review current implementation of `get_config_path()` in `src/common/ado_config.py`
 
 ---
 
@@ -33,8 +33,8 @@
 
 **Goal**: Update config path resolution to use home directory
 
-- [ ] T002 Update `get_config_path()` in `src/common/ado_config.py` to return `Path.home() / '.fus' / 'ado.yaml'`
-- [ ] T003 Add permission error handling to `write_config()` in `src/common/ado_config.py` for directory creation failures
+- [X] T002 Update `get_config_path()` in `src/common/ado_config.py` to return `Path.home() / '.fus' / 'ado.yaml'`
+- [X] T003 Add permission error handling to `write_config()` in `src/common/ado_config.py` for directory creation failures
 
 ---
 
@@ -49,10 +49,10 @@
 - Directory is auto-created if it doesn't exist
 - Permission errors show clear messages
 
-- [ ] T004 [US1] Update `mock_config_dir` fixture in `tests/integration/ado/conftest.py` to use new path pattern
-- [ ] T005 [US1] [P] Run integration tests to verify config commands work with new path: `poetry run pytest tests/integration/ado/test_config_init.py -v`
-- [ ] T006 [US1] [P] Run integration tests to verify config commands work with new path: `poetry run pytest tests/integration/ado/test_config_refactor.py -v`
-- [ ] T007 [US1] Run unit tests to verify config classes work with new path: `poetry run pytest tests/unit/ado/test_config_classes.py -v`
+- [X] T004 [US1] Update `mock_config_dir` fixture in `tests/integration/ado/conftest.py` to use new path pattern
+- [X] T005 [US1] [P] Run integration tests to verify config commands work with new path: `poetry run pytest tests/integration/ado/test_config_init.py -v`
+- [X] T006 [US1] [P] Run integration tests to verify config commands work with new path: `poetry run pytest tests/integration/ado/test_config_refactor.py -v`
+- [X] T007 [US1] Run unit tests to verify config classes work with new path: `poetry run pytest tests/unit/ado/test_config_classes.py -v`
 
 ---
 
@@ -66,9 +66,9 @@
 - Path resolves correctly on all platforms
 - Same relative structure: `~/.fus/ado.yaml`
 
-- [ ] T008 [US2] [P] Create unit test to verify `get_config_path()` returns correct path structure
-- [ ] T009 [US2] [P] Create unit test to verify path parent directory is `.fus`
-- [ ] T010 [US2] [P] Create unit test to verify path filename is `ado.yaml`
+- [X] T008 [US2] [P] Create unit test to verify `get_config_path()` returns correct path structure
+- [X] T009 [US2] [P] Create unit test to verify path parent directory is `.fus`
+- [X] T010 [US2] [P] Create unit test to verify path filename is `ado.yaml`
 
 ---
 
@@ -76,8 +76,8 @@
 
 **Goal**: Final validation and full test suite verification
 
-- [ ] T011 Verify all 212+ tests pass: `poetry run pytest tests/ -v`
-- [ ] T012 Verify CLI works end-to-end: `poetry run python -m src.cli.ado config init --help`
+- [X] T011 Verify all 212+ tests pass: `poetry run pytest tests/ -v`
+- [X] T012 Verify CLI works end-to-end: `poetry run python -m src.cli.ado config init --help`
 
 ---
 

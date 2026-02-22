@@ -24,22 +24,19 @@ runner = CliRunner()
 def temp_config_dir(monkeypatch):
     """Create a temporary config directory for isolation."""
     with tempfile.TemporaryDirectory() as tmpdir:
-        config_dir = Path(tmpdir) / "fus"
+        home_dir = Path(tmpdir)
+        config_dir = home_dir / ".fus"
         config_dir.mkdir(parents=True, exist_ok=True)
 
-        # Monkeypatch the config path functions
+        # Monkeypatch Path.home() to return temp directory
         import src.common.ado_config
-        original_get_config_path = src.common.ado_config.get_config_path
-        original_user_config_dir = src.common.ado_config.user_config_dir
+        from unittest.mock import patch
 
         def mock_get_config_path():
             return config_dir / "ado.yaml"
 
-        def mock_user_config_dir(app_name):
-            return config_dir
-
         monkeypatch.setattr(src.common.ado_config, "get_config_path", mock_get_config_path)
-        monkeypatch.setattr(src.common.ado_config, "user_config_dir", mock_user_config_dir)
+        monkeypatch.setattr(Path, "home", lambda: home_dir)
 
         yield config_dir
 

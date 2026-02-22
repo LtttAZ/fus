@@ -2,6 +2,7 @@
 
 import os
 import pytest
+from pathlib import Path
 from unittest.mock import Mock, patch
 from typer.testing import CliRunner
 from azure.devops.v7_0.git.models import GitRepository, TeamProjectReference
@@ -314,7 +315,8 @@ class TestRepoListErrors:
 
     @patch.dict(os.environ, {}, clear=True)
     @patch("src.common.ado_config.read_config")
-    def test_list_repos_missing_pat(self, mock_read_config, runner):
+    @patch("pathlib.Path.home", return_value=Path("/tmp/mock_home"))
+    def test_list_repos_missing_pat(self, mock_home, mock_read_config, runner):
         """Test error when ADO_PAT is not set."""
         from src.cli.ado import app
 

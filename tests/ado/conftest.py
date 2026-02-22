@@ -36,20 +36,15 @@ def runner():
 def mock_config_dir(temp_config_dir):
     """Mock the config directory for test isolation.
 
-    Patches both:
-    - src.common.ado_config.user_config_dir: affects get_config_path() internally,
-      which is used by AdoConfig class and any internal calls within ado_config module
-    - src.cli.ado.get_config_path: affects CLI commands that call get_config_path()
-      via the name imported into ado.py at module load time
-
-    Both patches are needed because ado.py does 'from ado_config import get_config_path',
-    capturing a direct reference that is NOT affected by patching ado_config.get_config_path.
+    Patches Path.home() to return the temp directory, which affects get_config_path()
+    that now uses Path.home() / '.fus' / 'ado.yaml'.
     """
-    config_path = Path(temp_config_dir) / "ado.yaml"
+    config_path = Path(temp_config_dir) / ".fus" / "ado.yaml"
 
     def mock_get_config_path():
         return config_path
 
-    with patch('src.common.ado_config.user_config_dir', return_value=temp_config_dir), \
+    with patch('pathlib.Path.home', return_value=Path(temp_config_dir)), \
+         patch('src.common.ado_config.get_config_path', side_effect=mock_get_config_path), \
          patch('src.cli.ado.get_config_path', side_effect=mock_get_config_path):
         yield temp_config_dir

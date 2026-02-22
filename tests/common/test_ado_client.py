@@ -2,6 +2,7 @@
 
 import os
 import pytest
+from pathlib import Path
 from unittest.mock import Mock, patch, MagicMock
 from azure.devops.v7_0.git.models import GitRepository, TeamProjectReference
 
@@ -292,7 +293,8 @@ class TestAdoConfigPAT:
         assert config.pat == "test-token"
 
     @patch.dict(os.environ, {}, clear=True)
-    def test_pat_missing_raises_error(self):
+    @patch("pathlib.Path.home", return_value=Path("/tmp/mock_home"))
+    def test_pat_missing_raises_error(self, mock_home):
         """Test error when ADO_PAT environment variable is not set."""
         from src.common.ado_config import AdoConfig
         import typer

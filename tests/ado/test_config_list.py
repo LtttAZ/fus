@@ -7,7 +7,7 @@ from pathlib import Path
 
 def get_config_path(config_dir: str) -> Path:
     """Get the path to ado.yaml config file."""
-    return Path(config_dir) / "ado.yaml"
+    return Path(config_dir) / ".fus" / "ado.yaml"
 
 
 def write_config(config_path: Path, config: dict) -> None:
