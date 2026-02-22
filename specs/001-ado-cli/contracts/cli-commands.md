@@ -26,6 +26,7 @@ ado config set [OPTIONS]
 ```
 
 **Options**:
+
 | Option | Type | Required | Description |
 |--------|------|----------|-------------|
 | `--org` | string | No | Azure DevOps organization name |
@@ -66,6 +67,7 @@ ado repo browse [OPTIONS]
 ```
 
 **Options**:
+
 | Option | Type | Required | Default | Description |
 |--------|------|----------|---------|-------------|
 | `--branch` | flag | No | False | Open current branch page instead of main repo page |
@@ -114,11 +116,13 @@ ado workitem browse [OPTIONS] <WORK_ITEM_ID>
 ```
 
 **Arguments**:
+
 | Argument | Type | Required | Description |
 |----------|------|----------|-------------|
 | `WORK_ITEM_ID` | integer | Yes | Work item numeric ID |
 
 **Options**:
+
 | Option | Type | Required | Default | Description |
 |--------|------|----------|---------|-------------|
 | `--org` | string | No | from config | Override organization |

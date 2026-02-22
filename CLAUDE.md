@@ -302,6 +302,25 @@ docs/ado/
 - Easier to maintain and update
 - Better navigation for developers
 
+### Markdown Syntax for Tables
+
+Markdown tables require a blank line before them to render correctly in most previewers:
+
+```markdown
+**Good** - blank line before table:
+
+| Column 1 | Column 2 |
+|----------|----------|
+| Value 1  | Value 2  |
+
+**Bad** - no blank line:
+| Column 1 | Column 2 |
+|----------|----------|
+| Value 1  | Value 2  |
+```
+
+Always ensure there's an empty line between section headers or descriptive text and the start of a table.
+
 ## Best Practices and Key Patterns
 
 ### Critical Rules (DO NOT SKIP)
