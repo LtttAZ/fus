@@ -10,7 +10,11 @@
       "Bash(poetry run python:*)",
       "Bash(.venv\\\\Scripts\\\\python -m pytest:*)",
       "Bash(./.venv/Scripts/python -m pytest:*)",
-      "Bash(./.venv/Scripts/python:*)"
+      "Bash(./.venv/Scripts/python:*)",
+      "Bash(.specify/scripts/bash/create-new-feature.sh:*)",
+      "Bash(.specify/scripts/bash/setup-plan.sh:*)",
+      "Bash(.specify/scripts/bash/update-agent-context.sh claude:*)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)"
     ]
   }
 }
