@@ -46,5 +46,6 @@ def mock_config_dir(temp_config_dir):
 
     with patch('pathlib.Path.home', return_value=Path(temp_config_dir)), \
          patch('src.common.ado_config.get_config_path', side_effect=mock_get_config_path), \
-         patch('src.cli.ado.get_config_path', side_effect=mock_get_config_path):
+         patch('src.cli.ado_config.get_config_path', side_effect=mock_get_config_path), \
+         patch('src.cli.ado_project.get_config_path', side_effect=mock_get_config_path):
         yield temp_config_dir

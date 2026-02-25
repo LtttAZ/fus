@@ -18,10 +18,10 @@ class TestRepoBrowseSuccess:
         """Test browsing with current branch (no --branch option)."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -33,10 +33,10 @@ class TestRepoBrowseSuccess:
         """Test browsing with --branch option."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse", "--branch", "feature/test"])
 
@@ -48,10 +48,10 @@ class TestRepoBrowseSuccess:
         """Test browsing when no branch can be determined (omit version parameter)."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
-             patch('src.cli.ado.get_current_branch', return_value=None), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value=None), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -67,10 +67,10 @@ class TestRepoBrowseUrlFormats:
         """Test HTTPS format: https://dev.azure.com/{org}/{project}/_git/{repo}"""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/contoso/MyProject/_git/MyRepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='develop'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/contoso/MyProject/_git/MyRepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='develop'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -81,10 +81,10 @@ class TestRepoBrowseUrlFormats:
         """Test HTTPS format with username: https://{org}@dev.azure.com/{org}/{project}/_git/{repo}"""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://contoso@dev.azure.com/contoso/MyProject/_git/MyRepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://contoso@dev.azure.com/contoso/MyProject/_git/MyRepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -95,10 +95,10 @@ class TestRepoBrowseUrlFormats:
         """Test SSH format: git@ssh.dev.azure.com:v3/{org}/{project}/{repo}"""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='git@ssh.dev.azure.com:v3/contoso/MyProject/MyRepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='git@ssh.dev.azure.com:v3/contoso/MyProject/MyRepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -109,10 +109,10 @@ class TestRepoBrowseUrlFormats:
         """Test on-premises format: https://{server}/{org}/{project}/_git/{repo}"""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://tfs.company.com/contoso/MyProject/_git/MyRepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://tfs.company.com/contoso/MyProject/_git/MyRepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -128,7 +128,7 @@ class TestRepoBrowseErrors:
         """Test error when not in a git repository."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=False):
+        with patch('src.cli.ado_repo.is_git_repository', return_value=False):
             result = runner.invoke(app, ["repo", "browse"])
 
             assert result.exit_code == 1
@@ -138,8 +138,8 @@ class TestRepoBrowseErrors:
         """Test error when no origin remote found."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value=None):
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value=None):
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -150,8 +150,8 @@ class TestRepoBrowseErrors:
         """Test error when remote URL is not a valid Azure DevOps URL."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://github.com/user/repo.git'):
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://github.com/user/repo.git'):
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -166,10 +166,10 @@ class TestRepoBrowseEdgeCases:
         """Test repository names containing dots."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/my.repo.name'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/my.repo.name'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -180,10 +180,10 @@ class TestRepoBrowseEdgeCases:
         """Test branch names containing slashes (e.g., feature/new-feature)."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='feature/add-new-feature'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/myorg/myproject/_git/myrepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='feature/add-new-feature'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 
@@ -194,10 +194,10 @@ class TestRepoBrowseEdgeCases:
         """Test project names with spaces (URL encoded in remote)."""
         from src.cli.ado import app
 
-        with patch('src.cli.ado.is_git_repository', return_value=True), \
-             patch('src.cli.ado.get_remote_url', return_value='https://dev.azure.com/myorg/My%20Project/_git/myrepo'), \
-             patch('src.cli.ado.get_current_branch', return_value='main'), \
-             patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_repo.is_git_repository', return_value=True), \
+             patch('src.cli.ado_repo.get_remote_url', return_value='https://dev.azure.com/myorg/My%20Project/_git/myrepo'), \
+             patch('src.cli.ado_repo.get_current_branch', return_value='main'), \
+             patch('src.cli.ado_repo.webbrowser.open') as mock_open:
 
             result = runner.invoke(app, ["repo", "browse"])
 

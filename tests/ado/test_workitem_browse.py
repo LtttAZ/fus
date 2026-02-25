@@ -57,7 +57,7 @@ class TestWorkitemBrowseSuccess:
             "server": "https://dev.azure.com"
         })
 
-        with patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_workitem.webbrowser.open') as mock_open:
             result = runner.invoke(app, ["workitem", "browse", "--id", "12345"])
 
             assert result.exit_code == 0
@@ -75,7 +75,7 @@ class TestWorkitemBrowseSuccess:
             "project": "myproject"
         })
 
-        with patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_workitem.webbrowser.open') as mock_open:
             result = runner.invoke(app, ["workitem", "browse", "--id", "67890"])
 
             assert result.exit_code == 0
@@ -94,7 +94,7 @@ class TestWorkitemBrowseSuccess:
             "server": "https://tfs.company.com"
         })
 
-        with patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_workitem.webbrowser.open') as mock_open:
             result = runner.invoke(app, ["workitem", "browse", "--id", "999"])
 
             assert result.exit_code == 0
@@ -116,7 +116,7 @@ class TestWorkitemBrowseAlias:
             "project": "myproject"
         })
 
-        with patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_workitem.webbrowser.open') as mock_open:
             result = runner.invoke(app, ["wi", "browse", "--id", "54321"])
 
             assert result.exit_code == 0
@@ -214,7 +214,7 @@ class TestWorkitemBrowseEdgeCases:
             "project": "myproject"
         })
 
-        with patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_workitem.webbrowser.open') as mock_open:
             result = runner.invoke(app, ["wi", "browse", "--id", "999999999"])
 
             assert result.exit_code == 0
@@ -232,7 +232,7 @@ class TestWorkitemBrowseEdgeCases:
             "project": "My Project"
         })
 
-        with patch('src.cli.ado.webbrowser.open') as mock_open:
+        with patch('src.cli.ado_workitem.webbrowser.open') as mock_open:
             result = runner.invoke(app, ["wi", "browse", "--id", "123"])
 
             assert result.exit_code == 0

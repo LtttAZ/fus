@@ -57,7 +57,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_default_columns(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -103,7 +103,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_cache_miss(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner
     ):
@@ -130,7 +130,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_with_top(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -168,7 +168,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_empty_result(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner
     ):
@@ -203,7 +203,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_null_finish_time(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -239,7 +239,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_auth_error(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner
     ):
@@ -274,7 +274,7 @@ class TestBuildListBasic:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
+    @patch("src.cli.ado_build.get_id_by_name")
     def test_list_builds_client_error(
         self, mock_get_id_by_name, mock_read_config, mock_connection, runner
     ):
@@ -313,8 +313,8 @@ class TestBuildListOpen:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
-    @patch("webbrowser.open")
+    @patch("src.cli.ado_build.get_id_by_name")
+    @patch("src.cli.ado_build.webbrowser.open")
     def test_build_list_open_valid_selection(
         self, mock_webbrowser_open, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -353,8 +353,8 @@ class TestBuildListOpen:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
-    @patch("webbrowser.open")
+    @patch("src.cli.ado_build.get_id_by_name")
+    @patch("src.cli.ado_build.webbrowser.open")
     def test_build_list_open_skip(
         self, mock_webbrowser_open, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -390,8 +390,8 @@ class TestBuildListOpen:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
-    @patch("webbrowser.open")
+    @patch("src.cli.ado_build.get_id_by_name")
+    @patch("src.cli.ado_build.webbrowser.open")
     def test_build_list_open_invalid_index(
         self, mock_webbrowser_open, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -427,8 +427,8 @@ class TestBuildListOpen:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
-    @patch("webbrowser.open")
+    @patch("src.cli.ado_build.get_id_by_name")
+    @patch("src.cli.ado_build.webbrowser.open")
     def test_build_list_open_non_integer_input(
         self, mock_webbrowser_open, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
@@ -464,8 +464,8 @@ class TestBuildListOpen:
     @patch.dict(os.environ, {"ADO_PAT": "test-token"})
     @patch("src.common.ado_client.Connection")
     @patch("src.common.ado_config.read_config")
-    @patch("src.common.ado_repo_db.get_id_by_name")
-    @patch("webbrowser.open")
+    @patch("src.cli.ado_build.get_id_by_name")
+    @patch("src.cli.ado_build.webbrowser.open")
     def test_build_list_open_disabled(
         self, mock_webbrowser_open, mock_get_id_by_name, mock_read_config, mock_connection, runner, mock_builds
     ):
