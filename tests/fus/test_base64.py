@@ -152,3 +152,83 @@ class TestOverwriteWarning:
         new_content = existing_output.read_text()
         expected = base64.b64encode(b"Hello").decode()
         assert new_content == expected
+
+
+class TestSplitOutput:
+    """Test split functionality."""
+
+    def test_split_output(self, tmp_path):
+        """Test splitting creates multiple files."""
+        # Create file that will produce ~60 bytes of base64 output
+        input_file = tmp_path / "test.txt"
+        input_file.write_bytes(b"A" * 45)  # 45 bytes -> 60 bytes base64
+        expected_output = tmp_path / "test_base64.txt"
+        expected_split_1 = tmp_path / "test_base64_split_1.txt"
+        expected_split_2 = tmp_path / "test_base64_split_2.txt"
+
+        result = runner.invoke(app, ["base64", "-f", str(input_file), "--split", "40"])
+
+        assert result.exit_code == 0
+        assert expected_output.exists()
+        assert expected_split_1.exists()
+        assert expected_split_2.exists()
+        # First split should be 40 bytes, second should be remainder (~20)
+        assert expected_split_1.stat().st_size == 40
+        assert expected_split_2.stat().st_size > 0
+
+    def test_split_no_split_needed(self, tmp_path):
+        """Test no split files created when under size."""
+        input_file = tmp_path / "test.txt"
+        input_file.write_text("Hello")  # Small file
+        expected_output = tmp_path / "test_base64.txt"
+        expected_split = tmp_path / "test_base64_split_1.txt"
+
+        result = runner.invoke(app, ["base64", "-f", str(input_file), "--split", "10000"])
+
+        assert result.exit_code == 0
+        assert expected_output.exists()
+        assert not expected_split.exists()
+
+    def test_split_exact_size(self, tmp_path):
+        """Test one split file when content exactly matches size."""
+        input_file = tmp_path / "test.txt"
+        # Create content that produces exactly 40 bytes of base64
+        # 30 bytes -> 40 bytes base64
+        input_file.write_bytes(b"B" * 30)
+        expected_output = tmp_path / "test_base64.txt"
+        expected_split_1 = tmp_path / "test_base64_split_1.txt"
+        expected_split_2 = tmp_path / "test_base64_split_2.txt"
+
+        result = runner.invoke(app, ["base64", "-f", str(input_file), "--split", "40"])
+
+        assert result.exit_code == 0
+        assert expected_output.exists()
+        assert expected_split_1.exists()
+        # Should only have 1 split file
+        assert not expected_split_2.exists()
+        assert expected_split_1.stat().st_size == 40
+
+    def test_split_content_integrity(self, tmp_path):
+        """Test that split content can be reassembled."""
+        input_file = tmp_path / "test.txt"
+        content = b"Test content for splitting integrity check"
+        input_file.write_bytes(content)
+
+        result = runner.invoke(app, ["base64", "-f", str(input_file), "--split", "20"])
+
+        assert result.exit_code == 0
+
+        # Read base64 output
+        base64_output = tmp_path / "test_base64.txt"
+        full_content = base64_output.read_bytes()
+
+        # Reassemble split files
+        reassembled = b""
+        for i in range(1, 10):  # Check up to 9 split files
+            split_file = tmp_path / f"test_base64_split_{i}.txt"
+            if split_file.exists():
+                reassembled += split_file.read_bytes()
+            else:
+                break
+
+        assert reassembled == full_content

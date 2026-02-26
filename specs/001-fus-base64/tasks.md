@@ -84,18 +84,18 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T013 [P] [US2] Create integration test `tests/fus/test_base64.py::test_split_output` - verifies multiple split files created
-- [ ] T014 [P] [US2] Create integration test `tests/fus/test_base64.py::test_split_no_split_needed` - verifies no split files when under size
-- [ ] T015 [P] [US2] Create integration test `tests/fus/test_base64.py::test_split_exact_size` - verifies one split file when exact match
+- [x] T017 [P] [US2] Create integration test `tests/fus/test_base64.py::test_split_output` - verifies multiple split files created
+- [x] T018 [P] [US2] Create integration test `tests/fus/test_base64.py::test_split_no_split_needed` - verifies no split files when under size
+- [x] T019 [P] [US2] Create integration test `tests/fus/test_base64.py::test_split_exact_size` - verifies one split file when exact match
 
 ### Implementation for User Story 2
 
-- [ ] T016 [US2] Extend `fus base64` command in `src/cli/fus_base64.py`:
+- [x] T020 [US2] Extend `fus base64` command in `src/cli/fus_base64.py`:
   - Add optional `--split` option (int type, positive)
   - When provided, call split utility after encoding
   - Create `{input_name}_base64_split_N.txt` files
-- [ ] T017 [US2] Display warning when overwriting existing files (FR-011)
-- [ ] T018 [US2] Add success message showing count of split files created
+- [x] T021 [US2] Display warning when overwriting existing files (FR-011)
+- [x] T022 [US2] Add success message showing count of split files created
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 

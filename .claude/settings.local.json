@@ -3,6 +3,7 @@
     "allow": [
       "Bash(cat:*)",
       "Bash(ls:*)",
+      "Bash(grep:*)",
       "Bash(source .venv/Scripts/activate)",
       "Bash(git add:*)",
       "Bash(git fetch:*)",
@@ -15,7 +16,9 @@
       "Bash(.specify/scripts/bash/create-new-feature.sh:*)",
       "Bash(.specify/scripts/bash/setup-plan.sh:*)",
       "Bash(.specify/scripts/bash/update-agent-context.sh claude:*)",
-      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)"
+      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
+      "Bash(.venv/Scripts/python:*)",
+      "Bash(git reset:*)"
     ]
   }
 }

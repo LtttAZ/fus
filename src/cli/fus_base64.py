@@ -40,8 +40,10 @@ def base64_main(
     # Handle split if requested
     if split is not None:
         validate_split_size(split)
-        split_prefix = file.parent / f"{file.stem}_base64_split"
-        split_files = split_base64_file(output_path, split, str(split_prefix))
-        for split_file in split_files:
-            size = split_file.stat().st_size
-            typer.echo(f"Created: {split_file} ({size} bytes)")
+        # Only split if output is >= split size (creates at least one split file)
+        if output_size >= split:
+            split_prefix = file.parent / f"{file.stem}_base64_split"
+            split_files = split_base64_file(output_path, split, str(split_prefix))
+            for split_file in split_files:
+                size = split_file.stat().st_size
+                typer.echo(f"Created: {split_file} ({size} bytes)")
