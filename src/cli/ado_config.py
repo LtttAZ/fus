@@ -78,17 +78,6 @@ def config_set(
     project: Optional[str] = typer.Option(None, "--project", help="Azure DevOps project name"),
     org: Optional[str] = typer.Option(None, "--org", help="Azure DevOps organization name"),
     server: Optional[str] = typer.Option(None, "--server", help="Azure DevOps server URL"),
-    repo_columns: Optional[str] = typer.Option(None, "--repo.columns", hidden=True),
-    repo_column_names: Optional[str] = typer.Option(None, "--repo.column-names", hidden=True),
-    repo_open: Optional[str] = typer.Option(None, "--repo.open", hidden=True),
-    build_columns: Optional[str] = typer.Option(None, "--build.columns", hidden=True),
-    build_column_names: Optional[str] = typer.Option(None, "--build.column-names", hidden=True),
-    build_open: Optional[str] = typer.Option(None, "--build.open", hidden=True),
-    build_top: Optional[str] = typer.Option(None, "--build.top", hidden=True),
-    wiql_columns: Optional[str] = typer.Option(None, "--wiql.columns", hidden=True),
-    wiql_column_names: Optional[str] = typer.Option(None, "--wiql.column-names", hidden=True),
-    wiql_open: Optional[str] = typer.Option(None, "--wiql.open", hidden=True),
-    wiql_top: Optional[str] = typer.Option(None, "--wiql.top", hidden=True),
 ) -> None:
     """Set global configuration values (org, project, server).
 
@@ -97,26 +86,6 @@ def config_set(
     - 'ado build config' for build display settings
     - 'ado wiql config' for WIQL query display settings
     """
-    # Check for old-style options and show helpful error messages
-    old_options = [
-        ("--repo.columns", repo_columns, "ado repo config --columns"),
-        ("--repo.column-names", repo_column_names, "ado repo config --column-names"),
-        ("--repo.open", repo_open, "ado repo config --open"),
-        ("--build.columns", build_columns, "ado build config --columns"),
-        ("--build.column-names", build_column_names, "ado build config --column-names"),
-        ("--build.open", build_open, "ado build config --open"),
-        ("--build.top", build_top, "ado build config --top"),
-        ("--wiql.columns", wiql_columns, "ado wiql config --columns"),
-        ("--wiql.column-names", wiql_column_names, "ado wiql config --column-names"),
-        ("--wiql.open", wiql_open, "ado wiql config --open"),
-        ("--wiql.top", wiql_top, "ado wiql config --top"),
-    ]
-
-    for option_name, value, new_command in old_options:
-        if value is not None:
-            typer.echo(f"Error: {option_name} is no longer supported. Use '{new_command}' instead.")
-            raise typer.Exit(code=1)
-
     # Collect provided options
     updates = {}
     if project is not None:
