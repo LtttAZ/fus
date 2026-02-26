@@ -120,8 +120,8 @@ class TestEncodeFileToBase64:
         """Test encoding a large file (streaming test)."""
         input_file = tmp_path / "large.bin"
         output_file = tmp_path / "output.txt"
-        # Create 5MB file
-        large_data = b"x" * (5 * 1024 * 1024)
+        # Create 1MB file - large enough to test streaming but not too slow
+        large_data = b"x" * (1 * 1024 * 1024)
         input_file.write_bytes(large_data)
 
         size = encode_file_to_base64(input_file, output_file)
