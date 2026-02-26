@@ -222,7 +222,9 @@ class TestConfigSetOutput:
         result = runner.invoke(app, ["config", "set", "--project", "TestProject"])
 
         assert result.exit_code == 0
-        assert result.stdout.strip() == "Configuration saved: project=TestProject"
+        assert "Configuration saved: project=TestProject" in result.stdout
+        # Project should be automatically added to project list
+        assert "Project 'TestProject' added to project list" in result.stdout
 
     def test_success_message_multiple_values(self, runner, mock_config_dir):
         """Test success message with multiple values."""

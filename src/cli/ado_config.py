@@ -3,6 +3,7 @@
 import typer
 from typing import Optional
 from src.common.ado_config import get_config_path, read_config, write_config, get_default_config
+from src.common import ado_project_db
 
 config_app = typer.Typer(help="Manage configuration")
 
@@ -103,6 +104,12 @@ def config_set(
     # Update and save config
     updates_str = update_config_and_save(updates)
     typer.echo(f"Configuration saved: {updates_str}")
+
+    # If project was set, add it to the project database if not already present
+    if project is not None:
+        if not ado_project_db.project_exists(project):
+            ado_project_db.add_project(project)
+            typer.echo(f"Project '{project}' added to project list.")
 
 
 @config_app.command("list")
