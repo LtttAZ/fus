@@ -19,3 +19,6 @@ call "%PROJECT_ROOT%\.venv\Scripts\activate.bat"
 
 REM Call the ado CLI with all arguments, staying in the caller's directory
 python "%PROJECT_ROOT%\src\cli\ado.py" %*
+
+REM Deactivate the venv to return to previous environment
+call deactivate
