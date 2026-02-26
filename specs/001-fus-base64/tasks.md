@@ -17,9 +17,9 @@
 
 **Purpose**: Project initialization and directory structure
 
-- [ ] T001 Create `src/cli/fus.py` main entry point with Typer app structure
-- [ ] T002 Create `tests/fus/` directory for test organization
-- [ ] T003 [P] Create `scripts/fus.bat` Windows wrapper script
+- [x] T001 Create `src/cli/fus.py` main entry point with Typer app structure
+- [x] T002 Create `tests/fus/` directory for test organization
+- [x] T003 [P] Create `scripts/fus.bat` Windows wrapper script
 
 ---
 
@@ -29,14 +29,14 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T004 Implement base64 encoding utilities in `src/common/fus_base64_utils.py`:
+- [x] T004 Implement base64 encoding utilities in `src/common/fus_base64_utils.py`:
   - `encode_file_to_base64(input_path, output_path)` - encode file and write output
   - `split_base64_file(base64_path, split_size, output_prefix)` - split encoded file into chunks
   - Streaming implementation for memory efficiency (1MB chunks)
-- [ ] T005 Add input validation utilities in `src/common/fus_base64_utils.py`:
+- [x] T005 Add input validation utilities in `src/common/fus_base64_utils.py`:
   - `validate_input_file(path)` - check exists, is file, readable
   - `validate_split_size(size)` - check positive integer
-- [ ] T006 Create `tests/fus/test_base64_utils.py` with unit tests for utility functions
+- [x] T006 Create `tests/fus/test_base64_utils.py` with unit tests for utility functions (16 tests passing)
 
 **Checkpoint**: Foundation ready - base64 encoding/decoding works, validation works
 
@@ -52,19 +52,23 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T007 [P] [US1] Create integration test `tests/fus/test_base64.py::test_encode_text_file` - verifies text file encoding
-- [ ] T008 [P] [US1] Create integration test `tests/fus/test_base64.py::test_encode_binary_file` - verifies binary file encoding
-- [ ] T009 [P] [US1] Create integration test `tests/fus/test_base64.py::test_missing_file_option` - verifies error when `-f` not provided
+- [x] T007 [P] [US1] Create integration test `tests/fus/test_base64.py::test_encode_text_file` - verifies text file encoding
+- [x] T008 [P] [US1] Create integration test `tests/fus/test_base64.py::test_encode_binary_file` - verifies binary file encoding
+- [x] T009 [P] [US1] Create integration test `tests/fus/test_base64.py::test_missing_file_option` - verifies error when `-f` not provided
+- [x] T010 [US1] Create integration test `tests/fus/test_base64.py::test_file_not_found` - verifies error for non-existent file
+- [x] T011 [US1] Create integration test `tests/fus/test_base64.py::test_directory_input` - verifies error when path is directory
+- [x] T012 [US1] Create integration test `tests/fus/test_base64.py::test_empty_file` - verifies empty output file created for empty input
+- [x] T013 [US1] Create integration test `tests/fus/test_base64.py::test_overwrite_existing` - verifies warning when file exists
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Implement `fus base64` subcommand in `src/cli/fus_base64.py`:
+- [x] T014 [US1] Implement `fus base64` subcommand in `src/cli/fus_base64.py`:
   - Required `-f/--file` option (Path type)
   - Call encoding utility from `fus_base64_utils.py`
   - Create `{input_name}_base64.txt` output file
   - Display success message with output path
-- [ ] T011 [US1] Wire up `fus_base64.py` to main `fus.py` CLI using `app.add_typer()`
-- [ ] T012 [US1] Add error handling for missing files with clear message (FR-008)
+- [x] T015 [US1] Wire up `fus_base64.py` to main `fus.py` CLI using `app.add_typer()`
+- [x] T016 [US1] Add error handling for missing files with clear message (FR-008)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
