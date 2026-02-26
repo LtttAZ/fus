@@ -111,15 +111,15 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T019 [P] [US3] Create integration test `tests/fus/test_base64.py::test_file_not_found` - verifies error for non-existent file
-- [ ] T020 [P] [US3] Create integration test `tests/fus/test_base64.py::test_directory_input` - verifies error when path is directory
-- [ ] T021 [P] [US3] Create integration test `tests/fus/test_base64.py::test_empty_file` - verifies empty output file created for empty input
+- [x] T023 [P] [US3] Create integration test `tests/fus/test_base64.py::test_file_not_found` - verifies error for non-existent file
+- [x] T024 [P] [US3] Create integration test `tests/fus/test_base64.py::test_directory_input` - verifies error when path is directory
+- [x] T025 [P] [US3] Create integration test `tests/fus/test_base64.py::test_empty_file` - verifies empty output file created for empty input
 
 ### Implementation for User Story 3
 
-- [ ] T022 [US3] Add directory path detection with error message (FR-008)
-- [ ] T023 [US3] Add permission denied error handling with message
-- [ ] T024 [US3] Verify empty file handling creates empty output file (FR-012)
+- [x] T026 [US3] Add directory path detection with error message (FR-008)
+- [x] T027 [US3] Add permission denied error handling with message
+- [x] T028 [US3] Verify empty file handling creates empty output file (FR-012)
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -129,11 +129,11 @@
 
 **Purpose**: Improvements that affect multiple user stories
 
+- [x] T029 Run full test suite: `poetry run pytest tests/fus/ -v` (29 tests passing)
 - [ ] T025 [P] Update `CLAUDE.md` with FUS CLI information
 - [ ] T026 Run quickstart.md validation - verify all examples work
-- [ ] T027 Add docstrings to all public functions
-- [ ] T028 [P] Add type hints throughout codebase
-- [ ] T029 Run full test suite: `poetry run pytest tests/fus/ -v`
+- [x] T027 Add docstrings to all public functions (already done)
+- [x] T028 [P] Add type hints throughout codebase (already done)
 - [ ] T030 Performance test: Verify 100MB file encodes in under 5 seconds (SC-003)
 
 ---

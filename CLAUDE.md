@@ -122,6 +122,30 @@ The `ado` CLI provides commands for interacting with Azure DevOps. Supports both
 - Support for both cloud and on-premises Azure DevOps
 - Comprehensive test coverage (36 tests)
 
+### FUS (File Utility Suite) CLI
+
+The `fus` CLI provides general file utility commands.
+
+**Commands:**
+- `fus base64 -f <file> [--split <bytes>]` - Encode file to base64 with optional splitting
+
+**Examples:**
+```bash
+# Encode a file to base64
+fus base64 -f document.pdf
+# Creates: document_base64.txt
+
+# Encode and split into 4KB chunks
+fus base64 -f largefile.bin --split 4096
+# Creates: largefile_base64.txt, largefile_base64_split_1.txt, etc.
+```
+
+**Implementation highlights:**
+- Streaming file processing for memory efficiency
+- Supports binary and text files
+- Split files maintain content integrity (reassemblable)
+- See `specs/001-fus-base64/` for design details
+
 ## Technology Stack
 
 **CLI Framework:** Typer
