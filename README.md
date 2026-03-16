@@ -1,6 +1,20 @@
-# fus
+# fus [ARCHIVED]
 
-A collection of Python CLI tools.
+> **⚠️ This repository is archived and no longer maintained.**
+>
+> The functionality from this project has been moved into my current company. This repository remains available for reference.
+
+A collection of Python CLI tools for automating manual or complex tasks at work.
+
+Originally developed in my free time using [Claude Code](https://claude.ai/code) to streamline repetitive workflows and simplify day-to-day operations.
+
+## Why "fus"?
+
+Named after *Fus* — the first word of the **Unrelenting Force** shout (Thu'um) from Skyrim.
+
+> *"Fus"* — Force
+
+Just as the dragonborn's shout pushes obstacles aside with unstoppable momentum, these CLI tools push tedious tasks forward — getting things done with unrelenting efficiency.
 
 ## Requirements
 
